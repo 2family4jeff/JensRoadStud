@@ -628,7 +628,7 @@ h1.game-title{font-family:var(--disp);font-size:clamp(24px,4.6vw,42px);line-heig
     <div class="mile" style="left:3%"><svg><use href="#sign-stop"/></svg><span>HOME</span></div>
     <div class="mile" style="left:30%"><svg><use href="#sign-school"/></svg><span>SCHOOL ZONE</span></div>
     <div class="mile" style="left:55%"><svg><use href="#sign-deer"/></svg><span>DEER XING</span></div>
-    <div class="mile" style="left:78%"><svg><use href="#sign-construction"/></svg><span>TRAP JEFFREY TURF</span></div>
+    <div class="mile" style="left:78%"><svg><use href="#sign-construction"/></svg><span>THE OLD ROAD</span></div>
     <div class="mile" style="left:96%"><svg><use href="#sign-greenArrow"/></svg><span>REGISTRY &#127937;</span></div>
     <div class="asphalt"></div><div class="dashes"></div>
     <div id="carWrap"><svg style="--exh:none" id="carArt"><use href="#car"/></svg></div>
@@ -696,7 +696,7 @@ h1.game-title{font-family:var(--disp);font-size:clamp(24px,4.6vw,42px);line-heig
     <div class="howto">
       <div>&#127919; <b>25 of 30 right = Class 7</b> — exactly like the real Alberta test. Six misses ends the run.</div>
       <div>&#128154; <b>Talking pays — with SuperJeffrey.</b> He is on your side: say what you need, listen back, pause when it heats up, and he does the same. Blame costs kudos.</div>
-      <div>&#129704; <b>Trap Jeffrey is a bear trap.</b> Don't engage. A firm “no, bye” escapes cheap; listening to him eats your clock and energy.</div>
+      <div>&#129704; <b>Trap Jeffrey is the old life.</b> Be kind to him, but be clear: you don't want what he's offering. Every “maybe” and every trip down memory lane costs time and energy.</div>
       <div>&#128684; <b>Watch Jen's calm.</b> Smoke breaks restore it — an empty pack means fights.</div>
       <div>&#128255; <b>Beads buy everything:</b> divine 50/50s, spa days, cigarette packs &amp; Izzy's glam (permanent!).</div>
     </div>
@@ -986,7 +986,7 @@ function showQuestion(){
   s.view=shuffle(s.current.o.map((t,i)=>({t,ok:i===s.current.a})));
   if(s.blessing){s.blessing=false;const wrongIdx=s.view.map((v,i)=>v.ok?-1:i).filter(i=>i>=0);s.eliminated=shuffle(wrongIdx).slice(0,2);log("⚡","SuperJeffrey vaporizes two wrong answers. His feet throb heroically.");}
   let total=d.time;
-  if(s.debuff){total=Math.max(10,total-s.debuff.cut);s.halfNext=s.debuff.half;s.debuff=null;if(total>0)log("🧍","Trap Jeffrey's jaws are still on you — escaping cost you clock. Rude.");}
+  if(s.debuff){total=Math.max(10,total-s.debuff.cut);s.halfNext=s.debuff.half;s.debuff=null;if(total>0)log("🧍","The old orbit still had a pull on you. It cost you clock.");}
   $("#qCat").textContent=CATS[s.current.c];
   $("#qNum").textContent=`QUESTION ${s.qi+1} / 30`;
   $("#blessChip").hidden=s.eliminated.length===0;
@@ -1042,9 +1042,9 @@ function answer(i){
 /* =============================== EVENTS =============================== */
 function tallChoices(){
   return[
-    {label:"“Not now, Trap. I'm on a clock. Bye.”",tag:"+150 · FIRM EXIT",kind:"good",fx:{kudos:150,beads:4,calm:8,esc:1},out:"Short, clear, no apology, no debate. The jaws have nothing to grip, and you're out of his orbit in ten seconds. <b>Your time is yours.</b>"},
-    {label:"“Can't talk, studying. Maybe later.”",tag:"+60 · SOFT NO",kind:"mid",fx:{kudos:60,beads:1,calm:2,esc:1},out:"You get free, but “maybe later” leaves a hook in the jaw. He'll be back. A clean “no” would have been cheaper."},
-    {label:"“Sure, go ahead, tell me about the podcast…”",tag:"−200 · STUCK",kind:"bad",fx:{kudos:-200,calm:-15,trapBad:1,debuff:1},out:"Click. Forty-five minutes of fantasy-league photos later, your clock and your energy are gone. It eats your next question's time and half its kudos. <b>Engaging is how the trap closes.</b>"}
+    {label:"“I hope you're doing okay, honestly. But I don't want the life we had. I'm building a different one.”",tag:"+150 · KIND & CLEAR",kind:"good",fx:{kudos:150,beads:4,calm:10,esc:1},out:"No anger, no debate, no door left open. You can wish him well and still not want what he's offering. The trap has nothing to grip. <b>Kind to him, loyal to your future.</b>"},
+    {label:"“Thanks, but I'm busy right now. Maybe another time.”",tag:"+50 · DOOR AJAR",kind:"mid",fx:{kudos:50,beads:1,calm:2,esc:1},out:"Polite, and you get free for now. But “maybe” tells him the old life is still on the table. Ask yourself: is it?"},
+    {label:"“…I mean, it wasn't ALL bad. Tell me how you've been.”",tag:"−200 · OLD ORBIT",kind:"bad",fx:{kudos:-200,calm:-15,trapBad:1,debuff:1},out:"Click. An hour later you're back in the same conversations, the same patterns, the same stuck feeling, and the registry is further away. It eats your next question's time and half its kudos. <b>Is that what you're looking for?</b>"}
   ];
 }
 const TRAP_AT={8:1,16:1,23:1}, TALK_AT={5:"a",12:"b",20:"c",27:"d"};
@@ -1080,11 +1080,11 @@ function pickEvent(n){
   if(TRAP_AT[n]&&!s.scripted[n]){
     s.scripted[n]=true;
     const texts={
-      8:{title:"Trap Jeffrey snaps open in the ditch like a rusty bear trap.",text:"“Whoa. Doing GREAT. Would be a shame if someone… talked about his podcast for 45 minutes.” He is <em>clamped onto the bumper</em>, and every minute near him costs time and energy."},
-      16:{title:"Trap Jeffrey stands directly in front of the car.",text:"“25 correct? Bold. I bet you can't even name a demerit.” He sips a decaf with his whole personality. The registry glitters beyond him."},
-      23:{title:"SO CLOSE to the registry — Trap Jeffrey's jaws open wide.",text:"“Almost there!! Quick, let me explain my fantasy football league.” He has <em>photos</em>. He has <em>opinions about the photos</em>."}
+      8:{title:"Trap Jeffrey shows up on the shoulder, all charm.",text:"“Hey, stranger. Remember how easy things used to be? No tests, no rules, just us.” He means it kindly. But that old life is a <em>bear trap</em>: comfortable to step into, hard to get out of. <em>Do you want what he’s offering?</em>"},
+      16:{title:"Trap Jeffrey waves you down, halfway to the registry.",text:"“You don’t need a licence. You never needed all this. Come back, I’ll drive.” The registry glitters beyond him. <em>Is the life he’s offering the one you want?</em>"},
+      23:{title:"So close to the registry, Trap Jeffrey tries one last time.",text:"“I miss you. We could pick up right where we left off.” He’s not a villain. He’s just the past, asking for your time. <em>Where you left off is exactly where you don’t want to go back to.</em>"}
     }[n];
-    return{type:"tall",banner:"⚠ TRAP SNAPPING SHUT ⚠",bannerCls:"hazard",art:"#talljeffrey",title:texts.title,text:texts.text,choices:tallChoices()};
+    return{type:"tall",banner:"↩ THE OLD ROAD CALLS ↩",bannerCls:"hazard",art:"#talljeffrey",title:texts.title,text:texts.text,choices:tallChoices()};
   }
   if(TALK_AT[n]&&!s.scripted["t"+n]){s.scripted["t"+n]=true;return talkEvent(TALK_AT[n]);}
   if(s.calm<=20&&gap>=2){
@@ -1096,7 +1096,7 @@ function pickEvent(n){
   }
   if(s.streak>=5&&s.streak%5===0&&!s.streakHandled&&gap>=3){
     s.streakHandled=true;
-    return{type:"tall",banner:"⚠ TRAP ARMED ⚠",bannerCls:"hazard",art:"#talljeffrey",title:`“${s.streak} in a row?? Okay, calm down, Einstein.”`,text:"Trap Jeffrey appears and starts <em>rearranging your mirrors</em> “for ergonomics.” SuperJeffrey's halo dims in secondhand embarrassment.",choices:tallChoices()};
+    return{type:"tall",banner:"↩ THE OLD ROAD CALLS ↩",bannerCls:"hazard",art:"#talljeffrey",title:`${s.streak} in a row, and Trap Jeffrey notices.`,text:"“Look at you. You don’t have to try this hard, you know. Things were simpler before.” Simpler, maybe. Not better. <em>Are you looking for what he’s offering?</em>",choices:tallChoices()};
   }
   if(!s.pageantDone&&n>=10&&n<=15&&gap>=2){
     s.pageantDone=true;
@@ -1148,7 +1148,7 @@ function resolveChoice(i){
   if(c.kind==="good"){SFX.calm();const p=FX.centerOf($("#evCard"));FX.sparkle(p.x,p.y-40,14);}
   else if(c.kind==="bad"){SFX.argue();shake();}
   else SFX.click();
-  log(c.kind==="bad"?"💢":c.kind==="good"?"💚":"🧍",(ev.type==="tall"?(c.kind==="bad"?"<b>Got sucked in.</b> Time, calm and kudos gone.":c.kind==="good"?"<b>Firm exit.</b> Kudos, beads, time saved.":"Half-escaped… adequately."):(c.kind==="bad"?"<b>Blew up.</b> Points lost, tension up.":c.kind==="good"?"<b>Talked it out.</b> Kudos, beads, peace.":"Handled… adequately."))+" "+ev.title);
+  log(c.kind==="bad"?"💢":c.kind==="good"?"💚":"🧍",(ev.type==="tall"?(c.kind==="bad"?"<b>Pulled back into the old orbit.</b> Time, calm and kudos gone.":c.kind==="good"?"<b>Kind and clear.</b> Wished him well, chose the new road.":"Half-escaped… adequately."):(c.kind==="bad"?"<b>Blew up.</b> Points lost, tension up.":c.kind==="good"?"<b>Talked it out.</b> Kudos, beads, peace.":"Handled… adequately."))+" "+ev.title);
   s.lastEventQ=s.qi+1;s.eventsShown++;
   document.querySelectorAll("#evCard .choice").forEach(b=>b.disabled=true);
   const out=$("#evCard .ev-outcome");out.hidden=false;
@@ -1237,7 +1237,7 @@ function endRun(win){
       <div class="rs grade"><b>${grade}</b><span>Communication grade</span></div>
     </div>
     <p class="ev-text" style="margin-bottom:16px">${gmsg} ${s.smoked>2?"Izzy notes the smoke breaks and gently re-recommends spa days.":""} Healthy talks: <b>${s.deEsc}</b> · Blow-ups: <b>${s.args}</b> · Trap escapes: <b>${s.esc}</b>.</p>
-    <div class="review" style="max-height:none"><h3>💬 TAKE-HOME (JEN &amp; SUPERJEFFREY, BOTH WAYS)</h3><div class="rq">Say what you need, one thing at a time. · Listen back (“what I heard is…”) before fixing. · Pause, then actually come back. · Skip “always” and “never.” · Ask how the other person is, too. · Trap Jeffrey is different: no debate, just a firm “no, bye.”</div></div><div class="mastery"><h3>📊 THIS RUN BY CATEGORY</h3>${mastery||'<div class="mrow"><span>No data</span></div>'}</div>
+    <div class="review" style="max-height:none"><h3>💬 TAKE-HOME (JEN &amp; SUPERJEFFREY, BOTH WAYS)</h3><div class="rq">Say what you need, one thing at a time. · Listen back (“what I heard is…”) before fixing. · Pause, then actually come back. · Skip “always” and “never.” · Ask how the other person is, too. · Trap Jeffrey: kind words, clear answer. You can wish him well and still not want that life back.</div></div><div class="mastery"><h3>📊 THIS RUN BY CATEGORY</h3>${mastery||'<div class="mrow"><span>No data</span></div>'}</div>
     ${missed}
     <div class="res-btns">
       <button class="btn" data-action="again">🚗 RUN IT BACK</button>
