@@ -505,6 +505,15 @@ h1.game-title{background:linear-gradient(90deg,#d6337f,#7c3aed,#0f9b8e)!importan
 
 .lu span.nm,.crew-name .nm,.cert .who .nm{color:#fff!important;display:inline-block!important;width:auto!important}
 .lu{display:flex;flex-direction:column;align-items:center}
+
+.tips{margin:0 0 18px}
+.tipchips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.tipchip{background:#fff;border:1.5px solid var(--line);color:var(--ink);border-radius:999px;padding:9px 14px;font-weight:800;font-size:13.5px;transition:transform .15s,border-color .15s,background .15s,box-shadow .15s;animation:ansIn .35s cubic-bezier(.2,.8,.3,1) both}
+.tipchip:nth-child(2){animation-delay:.05s}.tipchip:nth-child(3){animation-delay:.1s}.tipchip:nth-child(4){animation-delay:.15s}.tipchip:nth-child(5){animation-delay:.2s}
+.tipchip:hover{transform:translateY(-2px);border-color:#a78bfa}
+.tipchip[aria-expanded="true"]{background:#4c3a99;color:#fff;border-color:#4c3a99;box-shadow:0 6px 16px rgba(76,58,153,.3)}
+.tippanel{margin:12px auto 0;max-width:560px;text-align:left;background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:12px 15px;font-size:14px;line-height:1.5;color:var(--dim);font-weight:700;animation:fbpop .3s cubic-bezier(.3,1.5,.5,1)}
+.tippanel b{color:var(--ink)}
 /* ---------- responsive ---------- */
 @media (max-width:1100px){
   #main{grid-template-columns:1fr}
@@ -895,13 +904,7 @@ h1.game-title{background:linear-gradient(90deg,#d6337f,#7c3aed,#0f9b8e)!importan
       <div class="lu"><svg width="112" height="128"><use href="#superjeffrey"/></svg><span class="nm">SUPER JEFFREY</span></div>
       <div class="lu"><svg width="86" height="140" style="opacity:.9"><use href="#talljeffrey"/></svg><span class="nm">TRAP JEFFREY</span><span class="sticker">UNINVITED</span></div>
     </div>
-    <div class="howto">
-      <div>&#127919; <b>25 of 30 right = Class 7</b> — exactly like the real Alberta test. Six misses ends the run.</div>
-      <div>&#128154; <b>Talking pays — with Super Jeffrey.</b> He is on your side: say what you need, listen back, pause when it heats up, and he does the same. Blame costs kudos.</div>
-      <div>&#129704; <b>Trap Jeffrey is the old life.</b> Be kind to him, but be clear: you don't want what he's offering. Every “maybe” and every trip down memory lane costs time and energy.</div>
-      <div>&#128684; <b>Watch Jen's calm.</b> Smoke breaks restore it — an empty pack means fights.</div>
-      <div>&#128255; <b>Beads buy everything:</b> divine 50/50s, spa days, cigarette packs &amp; Izzy's glam (permanent!).</div>
-    </div>
+    <div class="tips"><div class="tipchips"><button class="tipchip" type="button" data-tip="0" aria-expanded="false">&#127919; 25/30 to pass</button><button class="tipchip" type="button" data-tip="1" aria-expanded="false">&#128154; Talk it out</button><button class="tipchip" type="button" data-tip="2" aria-expanded="false">&#129704; The old life</button><button class="tipchip" type="button" data-tip="3" aria-expanded="false">&#128684; Jen's calm</button><button class="tipchip" type="button" data-tip="4" aria-expanded="false">&#128255; Beads</button></div><div class="tippanel" data-tippanel="0" hidden><b>25 of 30 right = Class 7</b> — exactly like the real Alberta test. Six misses ends the run.</div><div class="tippanel" data-tippanel="1" hidden><b>Talking pays — with Super Jeffrey.</b> He is on your side: say what you need, listen back, pause when it heats up, and he does the same. Blame costs kudos.</div><div class="tippanel" data-tippanel="2" hidden><b>Trap Jeffrey is the old life.</b> Be kind to him, but be clear: you don't want what he's offering. Every “maybe” and every trip down memory lane costs time and energy.</div><div class="tippanel" data-tippanel="3" hidden><b>Watch Jen's calm.</b> Smoke breaks restore it — an empty pack means fights.</div><div class="tippanel" data-tippanel="4" hidden><b>Beads buy everything:</b> divine 50/50s, spa days, cigarette packs &amp; Izzy's glam (permanent!).</div></div>
     <div class="diff-row" role="radiogroup" aria-label="Difficulty">
       <label class="diff-opt"><input type="radio" name="sdiff" value="chill"><span>&#127796; Sunday Drive<small>no timer &middot; gentle calm decay</small></span></label>
       <label class="diff-opt"><input type="radio" name="sdiff" value="standard" checked><span>&#128663; Learner's Pace<small>45s per question</small></span></label>
@@ -1532,6 +1535,11 @@ document.addEventListener("keydown",e=>{
     if(e.key==="Enter"||e.key===" "){const c=document.querySelector('#evCard [data-action="ev-continue"]');if(c){e.preventDefault();continueEvent();}}
   }
 });
+
+/* tips */
+document.addEventListener("click",e=>{const c=e.target.closest(".tipchip");if(!c)return;const i=c.dataset.tip,open=c.getAttribute("aria-expanded")==="true";
+document.querySelectorAll(".tipchip").forEach(b=>b.setAttribute("aria-expanded","false"));document.querySelectorAll(".tippanel").forEach(p=>p.hidden=true);
+if(!open){c.setAttribute("aria-expanded","true");document.querySelector('[data-tippanel="'+i+'"]').hidden=false;}SFX.click();});
 
 /* =============================== INIT =============================== */
 (function init(){
