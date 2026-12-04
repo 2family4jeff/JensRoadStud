@@ -506,14 +506,22 @@ h1.game-title{background:linear-gradient(90deg,#d6337f,#7c3aed,#0f9b8e)!importan
 .lu span.nm,.crew-name .nm,.cert .who .nm{color:#fff!important;display:inline-block!important;width:auto!important}
 .lu{display:flex;flex-direction:column;align-items:center}
 
-.tips{margin:0 0 18px}
-.tipchips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-.tipchip{background:#fff;border:1.5px solid var(--line);color:var(--ink);border-radius:999px;padding:9px 14px;font-weight:800;font-size:13.5px;transition:transform .15s,border-color .15s,background .15s,box-shadow .15s;animation:ansIn .35s cubic-bezier(.2,.8,.3,1) both}
-.tipchip:nth-child(2){animation-delay:.05s}.tipchip:nth-child(3){animation-delay:.1s}.tipchip:nth-child(4){animation-delay:.15s}.tipchip:nth-child(5){animation-delay:.2s}
-.tipchip:hover{transform:translateY(-2px);border-color:#a78bfa}
-.tipchip[aria-expanded="true"]{background:#4c3a99;color:#fff;border-color:#4c3a99;box-shadow:0 6px 16px rgba(76,58,153,.3)}
 .tippanel{margin:12px auto 0;max-width:560px;text-align:left;background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:12px 15px;font-size:14px;line-height:1.5;color:var(--dim);font-weight:700;animation:fbpop .3s cubic-bezier(.3,1.5,.5,1)}
 .tippanel b{color:var(--ink)}
+
+/* ---------- smart tips ---------- */
+[data-tip]{cursor:help}
+button[data-tip],select[data-tip]{cursor:pointer}
+.lu[data-tip]{transition:transform .2s cubic-bezier(.3,1.5,.5,1)}
+.lu[data-tip]:hover,.lu[data-tip].tipon{transform:translateY(-4px)}
+.crew-art[data-tip]{transition:transform .2s,box-shadow .2s}
+.crew-art[data-tip]:hover,.crew-art[data-tip].tipon{transform:scale(1.04);box-shadow:0 6px 16px rgba(110,80,200,.25)}
+.tiphint{font-size:12.5px;font-weight:800;color:var(--faint);margin:-6px 0 16px}
+#tip{position:fixed;z-index:200;max-width:280px;background:#2c1f63;color:#fff;font-family:var(--body);font-size:14px;font-weight:700;line-height:1.45;padding:11px 14px;border-radius:12px;box-shadow:0 12px 30px rgba(44,31,99,.35);pointer-events:none;opacity:0;transform:translateY(6px) scale(.97);transition:opacity .16s,transform .18s cubic-bezier(.3,1.4,.5,1)}
+#tip b{color:#ffd34d}
+#tip.show{opacity:1;transform:none}
+#tip::after{content:"";position:absolute;left:var(--ax,50%);width:12px;height:12px;background:#2c1f63;transform:translateX(-50%) rotate(45deg);bottom:-5px}
+#tip.below::after{bottom:auto;top:-5px}
 /* ---------- responsive ---------- */
 @media (max-width:1100px){
   #main{grid-template-columns:1fr}
@@ -807,35 +815,35 @@ h1.game-title{background:linear-gradient(90deg,#d6337f,#7c3aed,#0f9b8e)!importan
         <div class="logo-shield">J&#9829;7</div>
         <div class="logo-txt"><b>ROAD TO CLASS 7</b><span>a study quest from Jeffrey &#128154;</span></div>
       </div>
-      <div class="pill" id="kudosPill" title="Kudos — patience pays"><small>Kudos</small><span class="pv" id="kudosVal">0</span><span>&#10024;</span></div>
-      <div class="pill" id="beadsPill" title="Bedazzle beads"><small>Beads</small><span class="pv" id="beadsVal">6</span><span>&#128255;</span></div>
-      <div class="pill" id="streakPill" title="Correct streak"><small>Streak</small><span class="pv" id="streakVal">0</span><span>&#128293;</span></div>
-      <div class="pill" title="Misses left — the real test allows 5"><small>Misses left</small><span id="heartsBox"></span></div>
+      <div class="pill" id="kudosPill" data-tip="<b>Kudos</b> — your score. Right answers and calm, clear choices earn them; blame and getting pulled back cost them."><small>Kudos</small><span class="pv" id="kudosVal">0</span><span>&#10024;</span></div>
+      <div class="pill" id="beadsPill" data-tip="<b>Beads buy everything:</b> divine 50/50s, spa days, cigarette packs &amp; Izzy's glam (permanent!)."><small>Beads</small><span class="pv" id="beadsVal">6</span><span>&#128255;</span></div>
+      <div class="pill" id="streakPill" data-tip="<b>Streak</b> — right answers in a row. Every 5 gives +5 beads and +1 cigarette."><small>Streak</small><span class="pv" id="streakVal">0</span><span>&#128293;</span></div>
+      <div class="pill" data-tip="<b>Misses left.</b> The real test allows 5 wrong. A sixth ends the run."><small>Misses left</small><span id="heartsBox"></span></div>
       <button class="hud-btn" id="soundBtn" aria-pressed="true" aria-label="Sound">&#128266;</button>
-      <select class="hud-btn" id="diffSel" aria-label="Difficulty">
+      <select class="hud-btn" id="diffSel" aria-label="Difficulty" data-tip="<b>Pace:</b> Sunday Drive has no timer. Learner's Pace is 45s. Test-Ready is 30s and cravings hit faster.">
         <option value="chill">&#127796; Sunday Drive</option>
         <option value="standard" selected>&#128663; Learner's Pace</option>
         <option value="expert">&#9889; Test-Ready</option>
       </select>
-      <button class="hud-btn" id="garageBtn">&#128218; Study</button>
+      <button class="hud-btn" id="garageBtn" data-tip="<b>Study Garage:</b> every rule and sign in the game, searchable.">&#128218; Study</button>
       <button class="hud-btn" id="restartBtn">&#8635; Restart</button>
     </div>
     <div id="moodbar">
-      <div class="calm-wrap">
+      <div class="calm-wrap" data-tip="<b>Watch Jen's calm.</b> Smoke breaks restore it — an empty pack means fights.">
         <label>JEN'S CALM</label>
         <div class="calm-track"><div id="calmFill"></div></div>
         <span id="calmLabel">Vibing &#10024;</span>
       </div>
-      <div class="cig-chip" title="Cigarettes — low calm + empty pack = fights">&#128684; <span id="cigVal">4</span></div>
-      <button class="mini-btn pink" data-action="smoke" id="smokeBtn">SMOKE BREAK +35</button>
-      <button class="mini-btn green" data-action="bless" title="Super Jeffrey vaporizes two wrong answers">&#9889; 50/50 &middot; 6&#128255;</button>
+      <div class="cig-chip" data-tip="<b>Cigarettes left.</b> Low calm with an empty pack means fights.">&#128684; <span id="cigVal">4</span></div>
+      <button class="mini-btn pink" data-action="smoke" data-tip="<b>Smoke break:</b> +35 calm, uses 1 cigarette." id="smokeBtn">SMOKE BREAK +35</button>
+      <button class="mini-btn green" data-action="bless" data-tip="<b>Divine 50/50:</b> Super Jeffrey removes two wrong answers. 6 beads.">&#9889; 50/50 &middot; 6&#128255;</button>
     </div>
   </header>
 
   <!-- ROAD -->
-  <div id="road" aria-label="Progress to the registry">
+  <div id="road" data-tip="<b>Your progress.</b> The car moves one step per right answer. 25 reaches the registry." aria-label="Progress to the registry">
     <span id="roadTitle">HOME &#10142; REGISTRY</span>
-    <span id="roadChip">Q 1/30 &middot; &#10004; 0 &middot; &#10008; 0</span>
+    <span id="roadChip" data-tip="<b>25 of 30 right = Class 7</b> — exactly like the real Alberta test. Six misses ends the run.">Q 1/30 &middot; &#10004; 0 &middot; &#10008; 0</span>
     <div class="mile" style="left:3%"><svg><use href="#sign-stop"/></svg><span>HOME</span></div>
     <div class="mile" style="left:30%"><svg><use href="#sign-school"/></svg><span>SCHOOL ZONE</span></div>
     <div class="mile" style="left:55%"><svg><use href="#sign-deer"/></svg><span>DEER XING</span></div>
@@ -853,7 +861,7 @@ h1.game-title{background:linear-gradient(90deg,#d6337f,#7c3aed,#0f9b8e)!importan
         <span class="q-num" id="qNum">QUESTION 1 / 30</span>
         <span class="bless-chip" id="blessChip" hidden>&#9889; DIVINE 50/50</span>
         <span class="debuff-chip" id="debuffChip" hidden>&#128683; TRAPPED: -10s &amp; &frac12; KUDOS</span>
-        <div id="timerWrap"><div class="timer-rel"><svg viewBox="0 0 44 44"><circle class="timer-bg" cx="22" cy="22" r="18"/><circle id="timerArc" cx="22" cy="22" r="18"/></svg><span id="timerText">45</span></div></div>
+        <div id="timerWrap" data-tip="<b>Clock.</b> Run out and it counts as a miss."><div class="timer-rel"><svg viewBox="0 0 44 44"><circle class="timer-bg" cx="22" cy="22" r="18"/><circle id="timerArc" cx="22" cy="22" r="18"/></svg><span id="timerText">45</span></div></div>
       </div>
       <div id="qSign" hidden></div>
       <p id="qText">Buckle up — the engine is warming…</p>
@@ -865,26 +873,26 @@ h1.game-title{background:linear-gradient(90deg,#d6337f,#7c3aed,#0f9b8e)!importan
     <aside id="crew">
       <div class="card crew-card jen">
         <div class="crew-head">
-          <div class="crew-art"><svg id="jenArt" style="--ms:block;--mf:none;--mo:none;--steam:none;--cig:none"><use href="#jennifer"/></svg></div>
+          <div class="crew-art" data-tip="<b>Watch Jen's calm.</b> Smoke breaks restore it — an empty pack means fights."><svg id="jenArt" style="--ms:block;--mf:none;--mo:none;--steam:none;--cig:none"><use href="#jennifer"/></svg></div>
           <div><div class="crew-name"><span class="nm">JENNIFER HOM</span><small>curly-haired lead &middot; blue eyes</small></div><div class="crew-quip" id="jenState">Calm, curated, and ready to learn.</div></div>
         </div>
-        <div class="crew-actions"><button class="mini-btn pink" data-action="smoke">&#128684; SMOKE BREAK</button><button class="mini-btn" data-action="spa">&#128758; SPA DAY +25 &middot; 5&#128255;</button></div>
+        <div class="crew-actions"><button class="mini-btn pink" data-action="smoke" data-tip="<b>Smoke break:</b> +35 calm, uses 1 cigarette.">&#128684; SMOKE BREAK</button><button class="mini-btn" data-action="spa" data-tip="<b>Spa day:</b> +25 calm for 5 beads. No cigarette needed.">&#128758; SPA DAY +25 &middot; 5&#128255;</button></div>
       </div>
       <div class="card crew-card sj">
         <div class="crew-head">
-          <div class="crew-art"><svg><use href="#superjeffrey"/></svg></div>
+          <div class="crew-art" data-tip="<b>Talking pays — with Super Jeffrey.</b> He's on your side: say what you need, listen back, pause when it heats up, and he does the same. Blame costs kudos."><svg><use href="#superjeffrey"/></svg></div>
           <div><div class="crew-name"><span class="nm">SUPER JEFFREY</span><small>caped tutor &middot; 5&#8217;2&#8221; of pure hero</small></div><div class="crew-quip" id="sjQuip">Feet: swollen. Spirit: radiant.</div></div>
         </div>
-        <div class="crew-actions"><button class="mini-btn green" data-action="bless">&#9889; DIVINE 50/50 &middot; 6&#128255;</button><button class="mini-btn pink" data-action="pack">&#128684; PACK +3 &middot; 8&#128255;</button></div>
+        <div class="crew-actions"><button class="mini-btn green" data-action="bless" data-tip="<b>Divine 50/50:</b> Super Jeffrey removes two wrong answers. 6 beads.">&#9889; DIVINE 50/50 &middot; 6&#128255;</button><button class="mini-btn pink" data-action="pack" data-tip="<b>Pack:</b> +3 cigarettes for 8 beads.">&#128684; PACK +3 &middot; 8&#128255;</button></div>
       </div>
       <div class="card crew-card dog">
         <div class="crew-head">
-          <div class="crew-art"><svg id="dogArt" style="--g1:none;--g2:none;--g3:none;--g4:none"><use href="#duchess"/></svg></div>
+          <div class="crew-art" data-tip="<b>Izzy's glam is forever.</b> Every glam level stays between runs and unlocks a perk."><svg id="dogArt" style="--g1:none;--g2:none;--g3:none;--g4:none"><use href="#duchess"/></svg></div>
           <div><div class="crew-name"><span class="nm">IZZY</span><small>rottweiler &middot; 9 yrs young &middot; glam lvl <span id="glamLvl">0</span></small></div><div class="crew-quip" id="dogQuip">A natural beauty. For now.</div></div>
         </div>
-        <div class="crew-actions"><button class="mini-btn" data-action="glam" id="glamBtn">&#128142; GLAM UP &middot; 12&#128255;</button></div>
+        <div class="crew-actions"><button class="mini-btn" data-action="glam" id="glamBtn" data-tip="<b>Glam up Izzy:</b> 12 beads. Permanent — each level adds a perk to every future run.">&#128142; GLAM UP &middot; 12&#128255;</button></div>
       </div>
-      <div class="card" id="logCard">
+      <div class="card" id="logCard" data-tip="<b>Glovebox Gazette</b> — what just happened, newest first.">
         <h3>&#128240; GLOVEBOX GAZETTE</h3>
         <ul id="logList" aria-live="polite"></ul>
       </div>
@@ -899,19 +907,19 @@ h1.game-title{background:linear-gradient(90deg,#d6337f,#7c3aed,#0f9b8e)!importan
     <h1 class="game-title">JENNIFER'S ROAD<br>TO CLASS 7</h1>
     <p class="subtitle">Pass your Class 7 test. Set healthy goals. Choose calm over conflict. MAKE Izzy FABULOUS.</p>
     <div class="lineup">
-      <div class="lu"><svg data-jen width="128" height="147"><use href="#jennifer"/></svg><span class="nm">JENNIFER</span></div>
-      <div class="lu"><svg width="140" height="118" id="startDog"><use href="#duchess"/></svg><span class="nm">IZZY</span></div>
-      <div class="lu"><svg width="112" height="128"><use href="#superjeffrey"/></svg><span class="nm">SUPER JEFFREY</span></div>
-      <div class="lu"><svg width="86" height="140" style="opacity:.9"><use href="#talljeffrey"/></svg><span class="nm">TRAP JEFFREY</span><span class="sticker">UNINVITED</span></div>
+      <div class="lu" data-tip="<b>Watch Jen's calm.</b> Smoke breaks restore it — an empty pack means fights."><svg data-jen width="128" height="147"><use href="#jennifer"/></svg><span class="nm">JENNIFER</span></div>
+      <div class="lu" data-tip="<b>Beads buy everything:</b> divine 50/50s, spa days, cigarette packs &amp; Izzy's glam (permanent!)."><svg width="140" height="118" id="startDog"><use href="#duchess"/></svg><span class="nm">IZZY</span></div>
+      <div class="lu" data-tip="<b>Talking pays — with Super Jeffrey.</b> He's on your side: say what you need, listen back, pause when it heats up, and he does the same. Blame costs kudos."><svg width="112" height="128"><use href="#superjeffrey"/></svg><span class="nm">SUPER JEFFREY</span></div>
+      <div class="lu" data-tip="<b>Trap Jeffrey is the old life.</b> Be kind to him, but be clear: you don't want what he's offering. Every “maybe” and every trip down memory lane costs time and energy."><svg width="86" height="140" style="opacity:.9"><use href="#talljeffrey"/></svg><span class="nm">TRAP JEFFREY</span><span class="sticker">UNINVITED</span></div>
     </div>
-    <div class="tips"><div class="tipchips"><button class="tipchip" type="button" data-tip="0" aria-expanded="false">&#127919; 25/30 to pass</button><button class="tipchip" type="button" data-tip="1" aria-expanded="false">&#128154; Talk it out</button><button class="tipchip" type="button" data-tip="2" aria-expanded="false">&#129704; The old life</button><button class="tipchip" type="button" data-tip="3" aria-expanded="false">&#128684; Jen's calm</button><button class="tipchip" type="button" data-tip="4" aria-expanded="false">&#128255; Beads</button></div><div class="tippanel" data-tippanel="0" hidden><b>25 of 30 right = Class 7</b> — exactly like the real Alberta test. Six misses ends the run.</div><div class="tippanel" data-tippanel="1" hidden><b>Talking pays — with Super Jeffrey.</b> He is on your side: say what you need, listen back, pause when it heats up, and he does the same. Blame costs kudos.</div><div class="tippanel" data-tippanel="2" hidden><b>Trap Jeffrey is the old life.</b> Be kind to him, but be clear: you don't want what he's offering. Every “maybe” and every trip down memory lane costs time and energy.</div><div class="tippanel" data-tippanel="3" hidden><b>Watch Jen's calm.</b> Smoke breaks restore it — an empty pack means fights.</div><div class="tippanel" data-tippanel="4" hidden><b>Beads buy everything:</b> divine 50/50s, spa days, cigarette packs &amp; Izzy's glam (permanent!).</div></div>
+    <p class="tiphint">Hover or tap anyone (or anything) for tips.</p>
     <div class="diff-row" role="radiogroup" aria-label="Difficulty">
       <label class="diff-opt"><input type="radio" name="sdiff" value="chill"><span>&#127796; Sunday Drive<small>no timer &middot; gentle calm decay</small></span></label>
       <label class="diff-opt"><input type="radio" name="sdiff" value="standard" checked><span>&#128663; Learner's Pace<small>45s per question</small></span></label>
       <label class="diff-opt"><input type="radio" name="sdiff" value="expert"><span>&#9889; Test-Ready<small>30s &middot; cravings hit faster</small></span></label>
     </div>
     <div class="start-btns">
-      <button class="btn" id="startBtn">&#128663; START THE ENGINE</button>
+      <button class="btn" id="startBtn" data-tip="<b>25 of 30 right = Class 7</b> — exactly like the real Alberta test. Six misses ends the run.">&#128663; START THE ENGINE</button>
       <button class="btn ghost" id="startGarageBtn">&#128218; STUDY GARAGE FIRST</button>
     </div>
     <p class="jeff-note">Jen — the real test is 30 questions and you only need 25. You've survived Trap Jeffrey for years; this is easier. Izzy already picked her victory beads. I'm practicing my half of the talking too, so we both get better at this. &#128154; — Jeffrey<br>(Super Jeffrey says hi. His feet are swollen but his faith in you is enormous.)</p>
@@ -948,6 +956,7 @@ h1.game-title{background:linear-gradient(90deg,#d6337f,#7c3aed,#0f9b8e)!importan
 
 <div id="floaters"></div>
 <div id="toast" role="status"></div>
+<div id="tip" role="tooltip"></div>
 
 <script>
 "use strict";
@@ -1536,10 +1545,40 @@ document.addEventListener("keydown",e=>{
   }
 });
 
-/* tips */
-document.addEventListener("click",e=>{const c=e.target.closest(".tipchip");if(!c)return;const i=c.dataset.tip,open=c.getAttribute("aria-expanded")==="true";
-document.querySelectorAll(".tipchip").forEach(b=>b.setAttribute("aria-expanded","false"));document.querySelectorAll(".tippanel").forEach(p=>p.hidden=true);
-if(!open){c.setAttribute("aria-expanded","true");document.querySelector('[data-tippanel="'+i+'"]').hidden=false;}SFX.click();});
+
+
+/* =============================== SMART TIPS =============================== */
+const TIP=(()=>{
+  const el=$("#tip");let cur=null,hideT=null,lpT=null,lpFired=false;
+  function place(t){
+    const r=t.getBoundingClientRect(),tw=el.offsetWidth,th=el.offsetHeight,m=10;
+    let x=r.left+r.width/2-tw/2;x=clamp(x,m,innerWidth-tw-m);
+    let below=r.top-th-12<m;let y=below?r.bottom+12:r.top-th-12;
+    el.classList.toggle("below",below);el.style.left=x+"px";el.style.top=y+"px";
+    el.style.setProperty("--ax",clamp(r.left+r.width/2-x,14,tw-14)+"px");
+  }
+  function show(t){clearTimeout(hideT);if(typeof byFocus!=="undefined")byFocus=false;if(cur&&cur!==t)cur.classList.remove("tipon");cur=t;t.classList.add("tipon");el.innerHTML=t.dataset.tip;el.classList.add("show");place(t);}
+  function hide(){if(cur)cur.classList.remove("tipon");cur=null;el.classList.remove("show");}
+  const at=(x,y)=>{const e=document.elementFromPoint(x,y);return e&&e.closest("[data-tip]");};
+  document.addEventListener("pointermove",e=>{if(e.pointerType!=="mouse")return;const t=at(e.clientX,e.clientY);if(t){if(t!==cur)show(t);}else if(cur){clearTimeout(hideT);hideT=setTimeout(hide,80);}},{passive:true});
+  // touch: light tap on characters/displays shows the tip; on buttons, a short press-and-hold shows it
+  document.addEventListener("pointerdown",e=>{if(e.pointerType==="mouse")return;lpFired=false;const t=at(e.clientX,e.clientY);
+    if(!t){hide();return;}
+    const isCtl=t.matches("button,select,input");
+    if(isCtl){clearTimeout(lpT);lpT=setTimeout(()=>{lpFired=true;show(t);if(navigator.vibrate)try{navigator.vibrate(8)}catch(_){}},420);}
+    else{if(cur===t)hide();else show(t);}
+  },true);
+  ["pointerup","pointercancel"].forEach(ev=>document.addEventListener(ev,()=>clearTimeout(lpT),true));
+  document.addEventListener("click",e=>{if(lpFired){e.preventDefault();e.stopPropagation();lpFired=false;}},true);
+  document.addEventListener("contextmenu",e=>{if(e.target.closest&&e.target.closest("button[data-tip]"))e.preventDefault();});
+  addEventListener("scroll",()=>{if(cur)place(cur);},{passive:true,capture:true});
+  addEventListener("resize",hide);
+  document.addEventListener("keydown",e=>{if(e.key==="Escape")hide();});
+  let byFocus=false;
+  document.addEventListener("focusin",e=>{const t=e.target.closest&&e.target.closest("[data-tip]");if(t&&e.target.matches(":focus-visible")){show(t);byFocus=true;}});
+  document.addEventListener("focusout",()=>{if(byFocus){byFocus=false;hide();}});
+  return{hide};
+})();
 
 /* =============================== INIT =============================== */
 (function init(){
