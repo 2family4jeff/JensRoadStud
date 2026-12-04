@@ -695,7 +695,8 @@ h1.game-title{font-family:var(--disp);font-size:clamp(24px,4.6vw,42px);line-heig
     </div>
     <div class="howto">
       <div>&#127919; <b>25 of 30 right = Class 7</b> — exactly like the real Alberta test. Six misses ends the run.</div>
-      <div>&#128154; <b>Patience pays.</b> Trap Jeffrey is a bear trap: every escape costs energy, but de-escalating pays kudos &amp; beads. Arguing costs more.</div>
+      <div>&#128154; <b>Talking pays — with SuperJeffrey.</b> He is on your side: say what you need, listen back, pause when it heats up, and he does the same. Blame costs kudos.</div>
+      <div>&#129704; <b>Trap Jeffrey is a bear trap.</b> Don't engage. A firm “no, bye” escapes cheap; listening to him eats your clock and energy.</div>
       <div>&#128684; <b>Watch Jen's calm.</b> Smoke breaks restore it — an empty pack means fights.</div>
       <div>&#128255; <b>Beads buy everything:</b> divine 50/50s, spa days, cigarette packs &amp; Izzy's glam (permanent!).</div>
     </div>
@@ -708,7 +709,7 @@ h1.game-title{font-family:var(--disp);font-size:clamp(24px,4.6vw,42px);line-heig
       <button class="btn" id="startBtn">&#128663; START THE ENGINE</button>
       <button class="btn ghost" id="startGarageBtn">&#128218; STUDY GARAGE FIRST</button>
     </div>
-    <p class="jeff-note">Jen — the real test is 30 questions and you only need 25. You've survived Trap Jeffrey for years; this is easier. Izzy already picked her victory beads. &#128154; — Jeffrey<br>(SuperJeffrey says hi. His feet are swollen but his faith in you is enormous.)</p>
+    <p class="jeff-note">Jen — the real test is 30 questions and you only need 25. You've survived Trap Jeffrey for years; this is easier. Izzy already picked her victory beads. I'm practicing my half of the talking too, so we both get better at this. &#128154; — Jeffrey<br>(SuperJeffrey says hi. His feet are swollen but his faith in you is enormous.)</p>
     <p class="fineprint">Keys: 1–4 answer &middot; Enter next &middot; M mute. In-game cigarettes are a joke mechanic — Izzy recommends real-life spa days instead. Rules summarized from Alberta's Driver's Guide to Operation, Safety &amp; Licensing; always check the current guide.</p>
   </div>
 </div>
@@ -895,7 +896,7 @@ function log(icon,text){const s=session;if(!s)return;s.log.unshift({icon,text,q:
 
 /* =============================== SESSION =============================== */
 function newSession(){
-  return{deck:[],qi:-1,correct:0,misses:0,kudos:0,beads:6,beadsEarned:0,cigs:4+(meta.glam>=1?1:0),calm:80,streak:0,bestStreak:0,smoked:0,deEsc:0,args:0,blessing:meta.glam>=4,debuff:null,halfNext:false,eliminated:[],view:[],current:null,answered:false,lastWrong:false,streakHandled:false,lastEventQ:-9,eventsShown:0,scripted:{},pageantDone:false,catStats:{},missed:[],log:[],timeTotal:0,timeLeft:0,timerId:null,lastTick:99,smoking:false};
+  return{deck:[],qi:-1,correct:0,misses:0,kudos:0,beads:6,beadsEarned:0,cigs:4+(meta.glam>=1?1:0),calm:80,streak:0,bestStreak:0,smoked:0,deEsc:0,args:0,esc:0,trapBad:0,blessing:meta.glam>=4,debuff:null,halfNext:false,eliminated:[],view:[],current:null,answered:false,lastWrong:false,streakHandled:false,lastEventQ:-9,eventsShown:0,scripted:{},pageantDone:false,catStats:{},missed:[],log:[],timeTotal:0,timeLeft:0,timerId:null,lastTick:99,smoking:false};
 }
 function buildDeck(){
   const scored=Q.map(q=>{const st=meta.cats[q.c]||{s:0,c:0};const acc=(st.c+1)/(st.s+2);return{q,score:(1-acc)+Math.random()*0.55};});
@@ -932,7 +933,7 @@ function renderCrew(){
   const smile=s.calm>=60,flat=s.calm>=30&&s.calm<60,frown=s.calm<30;
   jen.style.setProperty("--ms",smile?"block":"none");jen.style.setProperty("--mf",flat?"block":"none");jen.style.setProperty("--mo",frown?"block":"none");
   jen.style.setProperty("--steam",s.calm<25?"block":"none");jen.style.setProperty("--cig",s.smoking?"block":"none");
-  $("#jenState").textContent=s.smoking?"Ahhh. Nicotine diplomacy in progress.":s.calm>=70?"Calm, curated, and ready to learn.":s.calm>=40?"Tapping the steering wheel. Buy time with kindness.":s.calm>=20?"One Trap Jeffrey away from a snapped pencil.":"Pack empty, patience emptier. De-escalate NOW.";
+  $("#jenState").textContent=s.smoking?"Ahhh. Nicotine diplomacy in progress.":s.calm>=70?"Calm, curated, and ready to learn.":s.calm>=40?"Tapping the steering wheel. Buy time with kindness.":s.calm>=20?"One Trap Jeffrey away from a snapped pencil.":"Pack empty, patience emptier. Say what you need, out loud and kindly, NOW.";
   $("#sjQuip").textContent=SJ_QUIPS[(s.qi+1)%SJ_QUIPS.length];
   const dog=$("#dogArt");
   [1,2,3,4].forEach(t=>dog.style.setProperty("--g"+t,meta.glam>=t?"block":"none"));
@@ -1039,31 +1040,58 @@ function answer(i){
 }
 
 /* =============================== EVENTS =============================== */
-function tallChoices(flavor){
+function tallChoices(){
   return[
-    {label:"“You matter, man. Two minutes of podcast talk, then I'm back to it.”",tag:"+150 · PATIENCE",kind:"good",fx:{kudos:150,beads:4,calm:12,deEsc:1},out:"Trap Jeffrey feels genuinely heard for once in his life. He wanders off to hydrate. Jen's shoulders settle; the road clears. <b>De-escalation: flawless.</b>"},
-    {label:"“Love the energy — save it for my pass party. You're invited, obviously.”",tag:"+60 · CHARM",kind:"mid",fx:{kudos:60,beads:2,calm:6,deEsc:1},out:"He's already planning his outfit for the party. Distraction redirected with zero casualties. Smooth."},
-    {label:"“MOVE. You are SIX FEET of nothing useful right now.”",tag:"−200 · RISKY",kind:"bad",fx:{kudos:-200,calm:-15,args:1,debuff:1},out:"Oh no. He has <em>feelings</em> now, and a rebuttal, and photos of his fantasy league. The argument eats your next question's time and half its kudos. <b>Patience would've paid.</b>"}
+    {label:"“Not now, Trap. I'm on a clock. Bye.”",tag:"+150 · FIRM EXIT",kind:"good",fx:{kudos:150,beads:4,calm:8,esc:1},out:"Short, clear, no apology, no debate. The jaws have nothing to grip, and you're out of his orbit in ten seconds. <b>Your time is yours.</b>"},
+    {label:"“Can't talk, studying. Maybe later.”",tag:"+60 · SOFT NO",kind:"mid",fx:{kudos:60,beads:1,calm:2,esc:1},out:"You get free, but “maybe later” leaves a hook in the jaw. He'll be back. A clean “no” would have been cheaper."},
+    {label:"“Sure, go ahead, tell me about the podcast…”",tag:"−200 · STUCK",kind:"bad",fx:{kudos:-200,calm:-15,trapBad:1,debuff:1},out:"Click. Forty-five minutes of fantasy-league photos later, your clock and your energy are gone. It eats your next question's time and half its kudos. <b>Engaging is how the trap closes.</b>"}
   ];
 }
+const TRAP_AT={8:1,16:1,23:1}, TALK_AT={5:"a",12:"b",20:"c",27:"d"};
+function talkEvent(k){
+  const E={
+  a:{banner:"💬 TALK IT OUT 💬",bannerCls:"holy",title:"SuperJeffrey notices you've gone quiet.",text:"He turns his halo down to ‘indoor voice’. “Hey. You okay? I can help, give you space, or just sit here. I'd rather ask than guess.”",choices:[
+    {label:"“I'm stressed. Can I have two quiet minutes, then a quiz partner?”",tag:"+120 · SAY WHAT YOU NEED",kind:"good",fx:{kudos:120,beads:2,calm:12,deEsc:1},out:"He nods. “Two minutes. Then I'm back.” He actually keeps quiet, and actually comes back. Saying the need out loud gave him something to do instead of something to guess. <b>Clear ask, calm result.</b>"},
+    {label:"“I'm fine.” (You are not fine.)",tag:"+10 · BOTTLED",kind:"mid",fx:{kudos:10,calm:-4},out:"He doesn't believe you, but he lets it go. The tension just moves into your shoulders. Bottling works until it doesn't."},
+    {label:"“STOP hovering, you're making it worse!”",tag:"−150 · BLAME",kind:"bad",fx:{kudos:-150,calm:-10,args:1},out:"His halo dims. He was trying to help, and now you're both defending yourselves. <b>Next time: say what you need, not what he's doing wrong.</b>"}
+  ]},
+  b:{banner:"💬 TALK IT OUT 💬",bannerCls:"hazard",title:"SuperJeffrey snaps: “I've explained this THREE times.”",text:"His feet are throbbing, his halo is flickering, and it came out sharper than he meant. Jen's calm wobbles. <em>How you answer sets the next ten minutes.</em>",choices:[
+    {label:"“That stung. I'm trying hard. Can you explain it a different way?”",tag:"+130 · I-STATEMENT",kind:"good",fx:{kudos:130,beads:2,calm:10,deEsc:1},out:"He blinks, then his shoulders drop. “You're right. I was tired and it came out at you. I'm sorry. Let me try again, slower.” Both of you just practiced the hard part. <b>Honest, specific, kind.</b>"},
+    {label:"“Let's both pause two minutes, then try again together.”",tag:"+80 · PAUSE & RETURN",kind:"good",fx:{kudos:80,calm:8,deEsc:1},out:"Two quiet minutes. He brings water, you bring the question back. A pause isn't a retreat when you both agree to return."},
+    {label:"“You ALWAYS do this. You NEVER explain anything right!”",tag:"−160 · ALWAYS/NEVER",kind:"bad",fx:{kudos:-160,calm:-10,args:1},out:"‘Always’ and ‘never’ turn a bad minute into a bad year. Now you're both defending instead of solving. <b>Name the moment, not the whole relationship.</b>"}
+  ]},
+  c:{banner:"💬 TALK IT OUT 💬",bannerCls:"holy",title:"SuperJeffrey solves a problem nobody asked him to solve.",text:"You said one sentence about being nervous and he's already drafting a 12-step plan with colour-coded tabs. His heart is in the right place. The timing is not.",choices:[
+    {label:"“I love that you care. Can you just listen first? Then we'll plan.”",tag:"+130 · ASK TO BE HEARD",kind:"good",fx:{kudos:130,beads:2,calm:12,deEsc:1},out:"He puts the plan down. “Listening first. What I'm hearing is you're scared about the real test. Did I get that right?” You say yes, and your chest unclenches. <b>Listening back works both ways.</b>"},
+    {label:"Let him fix it. Resent it quietly.",tag:"−10 · SIMMERING",kind:"mid",fx:{kudos:-10,calm:-5},out:"The plan is great. You feel unheard anyway. Unspoken needs have a way of leaking out later."},
+    {label:"“I didn't ASK for a plan!”",tag:"−140 · SNAP",kind:"bad",fx:{kudos:-140,calm:-8,args:1},out:"He folds the tabs away, hurt. He wasn't trying to run over you, he was trying to love you in his clumsy way. <b>Same point, softer delivery, and he hears it.</b>"}
+  ]},
+  d:{banner:"💬 TALK IT OUT 💬",bannerCls:"holy",title:"SuperJeffrey: “No quiz voice. How are you actually doing?”",text:"The registry is close. He props his swollen feet on the footrest and waits, really waits, for an answer.",choices:[
+    {label:"“Honestly? Scared. Thank you for not rushing me. How are YOU doing?”",tag:"+140 · TWO-WAY",kind:"good",fx:{kudos:140,beads:3,calm:14,deEsc:1},out:"He takes a breath. “Proud. And a little scared for you too. I get impatient when I'm scared. I'm working on it.” Neither of you had to win that one. <b>Honesty, then a question back.</b>"},
+    {label:"“Fine. Let's just keep going.”",tag:"+10 · SKIP",kind:"mid",fx:{kudos:10},out:"You keep going. He keeps wondering. Fine is a wall with a door painted on it."},
+    {label:"“If you'd explained it better I wouldn't be nervous.”",tag:"−150 · BLAME",kind:"bad",fx:{kudos:-150,calm:-8,args:1},out:"It lands hard. Pointing the nerves at him gets you nowhere. <b>‘I feel scared’ gets help; ‘you made me scared’ gets defence.</b>"}
+  ]}
+  };
+  const e=E[k];return Object.assign({type:"talk",art:"#superjeffrey"},e);
+}
 function pickEvent(n){
-  const s=session;if(s.eventsShown>=7&&!{8:1,16:1,23:1}[n])return null;
+  const s=session;const scripted=TRAP_AT[n]||TALK_AT[n];
+  if(s.eventsShown>=8&&!scripted)return null;
   const gap=n-s.lastEventQ;
-  if({8:"t1",16:"t2",23:"t3"}[n]&&!s.scripted[n]){
+  if(TRAP_AT[n]&&!s.scripted[n]){
     s.scripted[n]=true;
-    const v=s.scripted[n]&&{8:"t1",16:"t2",23:"t3"}[n];
     const texts={
-      t1:{title:"Trap Jeffrey snaps open in the ditch like a rusty bear trap.",text:"“Whoa. Doing GREAT. Would be a shame if someone… talked about his podcast for 45 minutes.” He is <em>clamped onto the bumper</em>, and every minute near him costs time and energy."},
-      t2:{title:"Trap Jeffrey stands directly in front of the car.",text:"“25 correct? Bold. I bet you can't even name a demerit.” He sips a decaf with his whole personality. The registry glitters beyond him."},
-      t3:{title:"SO CLOSE to the registry — Trap Jeffrey materializes.",text:"“Almost there!! Quick, let me explain my fantasy football league.” He has <em>photos</em>. He has <em>opinions about the photos</em>."}
-    }[v];
+      8:{title:"Trap Jeffrey snaps open in the ditch like a rusty bear trap.",text:"“Whoa. Doing GREAT. Would be a shame if someone… talked about his podcast for 45 minutes.” He is <em>clamped onto the bumper</em>, and every minute near him costs time and energy."},
+      16:{title:"Trap Jeffrey stands directly in front of the car.",text:"“25 correct? Bold. I bet you can't even name a demerit.” He sips a decaf with his whole personality. The registry glitters beyond him."},
+      23:{title:"SO CLOSE to the registry — Trap Jeffrey's jaws open wide.",text:"“Almost there!! Quick, let me explain my fantasy football league.” He has <em>photos</em>. He has <em>opinions about the photos</em>."}
+    }[n];
     return{type:"tall",banner:"⚠ TRAP SNAPPING SHUT ⚠",bannerCls:"hazard",art:"#talljeffrey",title:texts.title,text:texts.text,choices:tallChoices()};
   }
+  if(TALK_AT[n]&&!s.scripted["t"+n]){s.scripted["t"+n]=true;return talkEvent(TALK_AT[n]);}
   if(s.calm<=20&&gap>=2){
-    return{type:"craving",banner:"💢 CRAVING MELTDOWN 💢",bannerCls:"fight",art:"#jennifer",title:"The calm meter is toast. Jen snaps at SuperJeffrey.",text:"“Your halo is TOO BRIGHT and your feet are TOO SWOLLEN.” His feet throb sympathetically. Izzy hides a bead. "+(s.cigs>0?"There's still smoke diplomacy available.":"<em>The pack is empty.</em> Words are all you've got — choose them like they cost kudos. Because they do."),choices:[
+    return{type:"craving",banner:"💢 CRAVING MELTDOWN 💢",bannerCls:"fight",art:"#jennifer",title:"The calm meter is toast. Jen snaps at SuperJeffrey.",text:"“Your halo is TOO BRIGHT and your feet are TOO SWOLLEN.” His feet throb sympathetically. Izzy hides a bead. "+(s.cigs>0?"There's still smoke diplomacy available.":"<em>The pack is empty.</em> Words are all you've got, so choose them like they cost kudos. Because they do."),choices:[
       {label:"Take a smoke break together and reset. (uses 1 🚬)",tag:"+50 · SMOKE",kind:"good",needsCig:true,fx:{kudos:50,calm:35},out:"Two minutes of quiet exhaling and shoulder-dropping. “Sorry about the halo comment.” “It IS bright.” Peace restored, chemistry edition."},
-      {label:"Deep breath. “I'm stressed, not mad at you. You've been amazing.”",tag:"+110 · PATIENCE",kind:"good",fx:{kudos:110,calm:22,deEsc:1},out:"SuperJeffrey's green eyes go soft. “Kid, that's the real driving skill.” Izzy brings everyone a bead. <b>De-escalation without nicotine: elite.</b>"},
-      {label:"“AND ANOTHER THING—” (double down)",tag:"−150 · RISKY",kind:"bad",fx:{kudos:-150,calm:-8,args:1,debuff:1},out:"The argument spirals into 2019 grievances. Trap Jeffrey appears from nowhere holding popcorn. Next question: rushed and half kudos."}
+      {label:"Deep breath. “I'm stressed, not mad at you. Can we pause and restart?”",tag:"+110 · CLEAR & KIND",kind:"good",fx:{kudos:110,calm:22,deEsc:1},out:"SuperJeffrey's green eyes go soft. “What I heard is you're overloaded, not angry at me. Right? Restart.” Izzy brings everyone a bead. <b>Said out loud, it takes ten seconds.</b>"},
+      {label:"“AND ANOTHER THING—” (double down)",tag:"−150 · SPIRAL",kind:"bad",fx:{kudos:-150,calm:-8,args:1,debuff:1},out:"The argument spirals into 2019 grievances. Trap Jeffrey appears from nowhere holding popcorn. Next question: rushed and half kudos."}
     ]};
   }
   if(s.streak>=5&&s.streak%5===0&&!s.streakHandled&&gap>=3){
@@ -1082,7 +1110,7 @@ function pickEvent(n){
     return{type:"bless",banner:"⚡ DIVINE INTERVENTION ⚡",bannerCls:"holy",art:"#superjeffrey",title:"SuperJeffrey descends, halo dimmed to indoor voice.",text:"“For you, Jen: divine clarity on the next question.” His swollen feet pulse like hazard lights, but he hovers anyway. <em>Short king. Tall spirit.</em>",choices:[
       {label:"“Thank you — sit, put your feet up. I'll get you a footrest.”",tag:"+120 · GRATITUDE",kind:"good",fx:{kudos:120,calm:8,bless:1,deEsc:1},out:"He is SO touched that his halo does a little spin. Free 50/50 armed for the next question, and his feet get 90 seconds of elevation. Everybody wins."},
       {label:"Take the blessing. Say nothing about the feet.",tag:"+20 · FREE 50/50",kind:"mid",fx:{kudos:20,bless:1},out:"The 50/50 lands. He hovers off, feet throbbing, dignity slightly dented. A thank-you would've cost nothing, just saying."},
-      {label:"“Hints are cheating. I don't need your SHORT KING magic.”",tag:"−100 · RISKY",kind:"bad",fx:{kudos:-100,calm:-5,args:1},out:"A god offered you help and you argued with him about ethics. The blessing evaporates. His feet swell <em>spitefully</em>. Izzy judges you."}
+      {label:"“Hints are cheating. I don't need your SHORT KING magic.”",tag:"−100 · DISMISSIVE",kind:"bad",fx:{kudos:-100,calm:-5,args:1},out:"He offered help and got a put-down back. The blessing evaporates. His feet swell <em>spitefully</em>. Izzy judges you."}
     ]};
   }
   return null;
@@ -1110,7 +1138,7 @@ function resolveChoice(i){
   if(f.kudos){s.kudos=Math.max(0,s.kudos+f.kudos);floatAt($("#evCard"),(f.kudos>0?"+":"")+f.kudos+" KUDOS",f.kudos>0?"f-good":"f-bad");}
   if(f.beads){s.beads+=f.beads;s.beadsEarned+=f.beads;floatAt($("#beadsPill"),`+${f.beads} 📿`,"f-bead");}
   if(f.calm){s.calm=clamp(s.calm+f.calm,0,100);floatAt($("#calmLabel"),(f.calm>0?"+":"")+f.calm+" CALM",f.calm>0?"f-calm":"f-bad");}
-  if(f.deEsc)s.deEsc++;if(f.args)s.args++;
+  if(f.deEsc)s.deEsc++;if(f.args)s.args++;if(f.esc)s.esc++;if(f.trapBad)s.trapBad++;
   let trapNote="";if(ev.type==="tall"){s.calm=clamp(s.calm-4,0,100);floatAt($("#calmLabel"),"-4 CALM","f-bad");trapNote="<br><em>Escaping his orbit still costs energy: −4 calm.</em>";}
   if(f.bless)s.blessing=true;
   if(f.debuff)s.debuff={cut:10,half:true};
@@ -1120,7 +1148,7 @@ function resolveChoice(i){
   if(c.kind==="good"){SFX.calm();const p=FX.centerOf($("#evCard"));FX.sparkle(p.x,p.y-40,14);}
   else if(c.kind==="bad"){SFX.argue();shake();}
   else SFX.click();
-  log(c.kind==="bad"?"💢":c.kind==="good"?"💚":"🧍",(c.kind==="bad"?"<b>Argued.</b> Points lost, tension up.":c.kind==="good"?"<b>De-escalated.</b> Kudos, beads, peace.":"Handled… adequately.")+" "+ev.title);
+  log(c.kind==="bad"?"💢":c.kind==="good"?"💚":"🧍",(ev.type==="tall"?(c.kind==="bad"?"<b>Got sucked in.</b> Time, calm and kudos gone.":c.kind==="good"?"<b>Firm exit.</b> Kudos, beads, time saved.":"Half-escaped… adequately."):(c.kind==="bad"?"<b>Blew up.</b> Points lost, tension up.":c.kind==="good"?"<b>Talked it out.</b> Kudos, beads, peace.":"Handled… adequately."))+" "+ev.title);
   s.lastEventQ=s.qi+1;s.eventsShown++;
   document.querySelectorAll("#evCard .choice").forEach(b=>b.disabled=true);
   const out=$("#evCard .ev-outcome");out.hidden=false;
@@ -1173,10 +1201,10 @@ function buy(kind){
 
 /* =============================== RESULTS =============================== */
 function patienceGrade(s){
-  if(s.args===0&&s.deEsc>=2)return["S","Certified de-escalation deity. SuperJeffrey wants your autograph."];
-  if(s.args===0)return["A","Unbothered. Moisturized. In your lane."];
-  if(s.deEsc>s.args)return["B","More peace than war. Growth looks good on you."];
-  return["C","The Gazette recommends: breathe first, bead second, argue never."];
+  if(s.args===0&&s.deEsc>=3)return["S","You said what you needed, listened back, and paused when it got hot. SuperJeffrey is taking notes."];
+  if(s.args===0)return["A","Calm, clear, and kind. Keep saying what you need."];
+  if(s.deEsc>s.args)return["B","More talking than blowing up. Real progress, for both of you."];
+  return["C","Next run: name the moment (not ‘always/never’), say what you need, listen back, and pause before it boils."];
 }
 function endRun(win){
   stopTimer();phase="results";SFX.amb(false);
@@ -1195,7 +1223,7 @@ function endRun(win){
       <div class="prov">PROVINCE OF ALBERTA &#10022; DEPARTMENT OF GLAM</div>
       <h2 class="${win?"":"fail"}">${win?"🏁 CLASS 7 EARNED!":"🚧 NOT YET — RUN IT BACK"}</h2>
       <div class="who">JENNIFER HOM</div>
-      <p>${win?`scored <b>${s.correct}/${answered}</b> on the real-format knowledge test — with ${grade}-grade patience and a bedazzled co-pilot.`:`finished ${s.correct}/${answered} before six misses stalled the engine. The real test allows five misses — Study Garage, then revenge lap.`}</p>
+      <p>${win?`scored <b>${s.correct}/${answered}</b> on the real-format knowledge test — with ${grade}-grade communication and a bedazzled co-pilot.`:`finished ${s.correct}/${answered} before six misses stalled the engine. The real test allows five misses — Study Garage, then revenge lap.`}</p>
       <div class="cert-art"><svg style="--ms:block"><use href="#jennifer"/></svg><svg ${dogVars}><use href="#duchess"/></svg>${win?'<svg><use href="#superjeffrey"/></svg>':''}</div>
       <div class="sig">${win?"Signed, SuperJeffrey ⚡ (feet still swollen, heart full)":"Witnessed, Izzy 🐾 (glam intact, faith unshaken)"}</div>
       <p style="margin-top:6px;font-size:11px;color:var(--faint)">${date}</p>
@@ -1206,10 +1234,10 @@ function endRun(win){
       <div class="rs"><b>${s.bestStreak}</b><span>Best streak</span></div>
       <div class="rs"><b>${s.beadsEarned}📿</b><span>Beads earned</span></div>
       <div class="rs"><b>${s.smoked}</b><span>Smoke breaks</span></div>
-      <div class="rs grade"><b>${grade}</b><span>Patience grade</span></div>
+      <div class="rs grade"><b>${grade}</b><span>Communication grade</span></div>
     </div>
-    <p class="ev-text" style="margin-bottom:16px">${gmsg} ${s.smoked>2?"Izzy notes the smoke breaks and gently re-recommends spa days.":""} De-escalations: <b>${s.deEsc}</b> · Arguments: <b>${s.args}</b>.</p>
-    <div class="mastery"><h3>📊 THIS RUN BY CATEGORY</h3>${mastery||'<div class="mrow"><span>No data</span></div>'}</div>
+    <p class="ev-text" style="margin-bottom:16px">${gmsg} ${s.smoked>2?"Izzy notes the smoke breaks and gently re-recommends spa days.":""} Healthy talks: <b>${s.deEsc}</b> · Blow-ups: <b>${s.args}</b> · Trap escapes: <b>${s.esc}</b>.</p>
+    <div class="review" style="max-height:none"><h3>💬 TAKE-HOME (JEN &amp; SUPERJEFFREY, BOTH WAYS)</h3><div class="rq">Say what you need, one thing at a time. · Listen back (“what I heard is…”) before fixing. · Pause, then actually come back. · Skip “always” and “never.” · Ask how the other person is, too. · Trap Jeffrey is different: no debate, just a firm “no, bye.”</div></div><div class="mastery"><h3>📊 THIS RUN BY CATEGORY</h3>${mastery||'<div class="mrow"><span>No data</span></div>'}</div>
     ${missed}
     <div class="res-btns">
       <button class="btn" data-action="again">🚗 RUN IT BACK</button>
@@ -1221,7 +1249,7 @@ function endRun(win){
 }
 function copyBrag(){
   const s=session;const[grade]=patienceGrade(s);
-  const txt=`🚗 Jen's Road to Class 7: ${s.correct}/${s.correct+s.misses} correct ${s.correct>=25?"— PASSED 🏁":"— rematch pending"} | ✨ ${fmt(s.kudos)} kudos | 📿 ${s.beadsEarned} beads | 🔥 best streak ${s.bestStreak} | Patience grade ${grade} | Izzy glam: ${meta.glam>=4?"FULL BEDAZZLE":GLAM_NAMES[meta.glam-1]||"natural beauty"} | Trap Jeffrey: ${s.args===0?"flawlessly de-escalated":"survived"}. — from Jeffrey's study game 💚`;
+  const txt=`🚗 Jen's Road to Class 7: ${s.correct}/${s.correct+s.misses} correct ${s.correct>=25?"— PASSED 🏁":"— rematch pending"} | ✨ ${fmt(s.kudos)} kudos | 📿 ${s.beadsEarned} beads | 🔥 best streak ${s.bestStreak} | Communication grade ${grade} | Izzy glam: ${meta.glam>=4?"FULL BEDAZZLE":GLAM_NAMES[meta.glam-1]||"natural beauty"} | Trap Jeffrey: ${s.trapBad===0?"escaped cleanly":"survived"}. — from Jeffrey's study game 💚`;
   const done=()=>toast("Copied! Paste it to Jeffrey 💚");
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done).catch(()=>fallback());}else fallback();
   function fallback(){const ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done();}catch(e){toast("Copy failed — select manually, sorry!");}ta.remove();}
