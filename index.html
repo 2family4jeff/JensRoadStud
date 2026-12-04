@@ -9,7 +9,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Jennifer's Road to Class 7 — a bedazzled study quest from Jeffrey</title>
-<meta name="description" content="Alberta Class 7 knowledge-test study game starring Jennifer, Izzy the bedazzled rottweiler, SuperJeffrey and one very sticky bear trap.">
+<meta name="description" content="Alberta Class 7 knowledge-test study game starring Jennifer, Izzy the bedazzled rottweiler, Super Jeffrey and one very sticky bear trap.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚗</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -336,6 +336,175 @@ h1.game-title{font-family:var(--disp);font-size:clamp(24px,4.6vw,42px);line-heig
 .crew-name,.lu span:not(.sticker),.cert .who{color:#fff!important;text-shadow:1px 0 0 #ffd34d,-1px 0 0 #ffd34d,0 1px 0 #ffd34d,0 -1px 0 #ffd34d,0 0 7px rgba(255,211,77,.75),0 0 14px rgba(255,211,77,.35)}
 .crew-name small{text-shadow:none;color:var(--dim)}
 
+
+/* =================== CLEAN THEME OVERRIDES =================== */
+:root{
+  --asphalt:#2a2150; --asphalt2:#30275a; --surface:#3b3170; --surface2:#463b82; --line:#5c4f9e; --line2:#7464bf;
+  --ink:#ffffff; --dim:#e4dcff; --faint:#c3b8ee;
+}
+body{background-image:linear-gradient(180deg,#3a2c6e 0%,#45337f 40%,#553c8c 70%,#6b4688 100%);font-size:16px;-webkit-font-smoothing:antialiased}
+.bg-grain,.bg-glow{display:none}
+.bg-stars{opacity:.35}
+.bg-aurora::before{opacity:.12}.bg-aurora::after{opacity:.08}
+/* sharp, narrow name glow */
+.crew-name,.lu span:not(.sticker),.cert .who{color:#fff!important;letter-spacing:.6px;
+  text-shadow:-1px -1px 0 #ffd34d,1px -1px 0 #ffd34d,-1px 1px 0 #ffd34d,1px 1px 0 #ffd34d,0 0 3px rgba(255,211,77,.9)}
+.crew-name small{text-shadow:none!important;color:var(--faint)!important;font-size:11px;letter-spacing:.3px}
+.lu span:not(.sticker){font-size:11px;margin-top:8px}
+/* HUD declutter */
+#hud{background:rgba(42,33,80,.92);border-bottom:1px solid var(--line)}
+.pill{background:var(--surface);border:1px solid var(--line);font-size:14px}
+.pill small{color:var(--faint);font-size:10.5px}
+.hud-btn{background:var(--surface);border:1px solid var(--line);font-size:13px}
+#moodbar{background:var(--surface);border:1px solid var(--line)}
+#moodbar .mini-btn{display:none}
+.calm-wrap label{font-size:11px;color:var(--ink)}
+#calmLabel{font-size:13px;color:var(--ink)}
+/* cards */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 24px rgba(20,10,50,.25);animation:cardIn .5s cubic-bezier(.2,.8,.3,1) both}
+#crew .card:nth-child(2){animation-delay:.07s}#crew .card:nth-child(3){animation-delay:.14s}#crew .card:nth-child(4){animation-delay:.21s}
+@keyframes cardIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.crew-art{background:var(--surface2);border:1px solid var(--line2)}
+.crew-quip{font-size:13.5px;color:var(--dim);line-height:1.45}
+#road{border:1px solid var(--line);background:linear-gradient(180deg,#4a3a8c 0%,#5a4396 55%,#6e4a8e 100%)}
+.mile span{font-size:8.5px;color:#fff}
+/* question */
+#qText{font-size:22px;line-height:1.45;font-weight:800;animation:qIn .4s ease both}
+@keyframes qIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.ans{background:var(--surface2);border:1.5px solid var(--line);font-size:16.5px;font-weight:700;padding:15px 16px;animation:ansIn .38s cubic-bezier(.2,.8,.3,1) both;transition:transform .18s,border-color .18s,background .18s,box-shadow .18s}
+.ans:nth-child(1){animation-delay:.05s}.ans:nth-child(2){animation-delay:.11s}.ans:nth-child(3){animation-delay:.17s}.ans:nth-child(4){animation-delay:.23s}
+@keyframes ansIn{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
+.ans:hover:not(:disabled){background:#54479a;transform:translateX(4px);box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.ans .letter{background:var(--asphalt);border:1px solid var(--line2)}
+.ans.right{animation:popRight .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes popRight{0%{transform:scale(1)}50%{transform:scale(1.03)}100%{transform:scale(1)}}
+.fb-x{font-size:15.5px;line-height:1.55}
+.fb-src{color:var(--faint);font-size:11.5px}
+#feedback{background:rgba(61,220,132,.12)}#feedback.bad{background:rgba(255,77,94,.12)}
+/* log: quieter */
+#logCard h3{color:var(--ink)}
+#logList li{background:var(--asphalt2);border:none;font-size:13px;color:var(--dim)}
+#logList li:nth-child(n+4){display:none}
+/* overlays */
+.ov{background:rgba(30,22,60,.72)}
+.ov-card{background:#3b3170;border:1px solid var(--line2)}
+.ev-text{font-size:16px;color:var(--dim);line-height:1.6}
+.ev-title{font-size:20px}
+.choice{background:var(--surface2);border:1.5px solid var(--line);font-size:15.5px;font-weight:700;animation:ansIn .38s cubic-bezier(.2,.8,.3,1) both}
+.choice:nth-child(2){animation-delay:.08s}.choice:nth-child(3){animation-delay:.16s}
+.ev-art{background:var(--surface2);border:1px solid var(--line2)}
+.howto div{background:var(--asphalt2);border:1px solid var(--line);font-size:13.5px;color:var(--dim);font-weight:700}
+.howto div b{color:#fff}
+.subtitle{font-size:15px;color:var(--dim)}
+.fineprint{font-size:11.5px;color:var(--faint)}
+.diff-opt span{background:var(--asphalt2);font-size:13.5px;color:var(--dim)}
+.diff-opt span small{color:var(--faint);font-size:11px}
+.lu svg{animation:luIn .6s cubic-bezier(.2,.8,.3,1) both}
+.lu:nth-child(2) svg{animation-delay:.08s}.lu:nth-child(3) svg{animation-delay:.16s}.lu:nth-child(4) svg{animation-delay:.24s}
+@keyframes luIn{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+.pv.bump{animation:bump .4s cubic-bezier(.3,1.8,.5,1)}
+@keyframes bump{50%{transform:scale(1.35)}}
+.gq,.gsign,.rs,.review{background:var(--asphalt2);border:1px solid var(--line)}
+.gq-head{font-size:14.5px}.gq-body{font-size:14px}
+.review .rq{font-size:13.5px;color:var(--dim)}
+.mrow{font-size:13px;color:var(--dim)}
+
+
+.crew-name,.lu span:not(.sticker),.cert .who{font-family:var(--body)!important;font-weight:900!important;letter-spacing:.8px;text-transform:uppercase}
+.crew-name{font-size:15px}.lu span:not(.sticker){font-size:12.5px}
+.hud-row{gap:8px}.pill{padding:6px 11px}.hud-btn{padding:8px 11px}
+
+
+/* =================== MUCH LIGHTER PURPLE =================== */
+:root{--asphalt:#5446a3;--asphalt2:#5c4dad;--surface:#6a5abb;--surface2:#7666c6;--line:#9585dc;--line2:#a999ea;--ink:#fff;--dim:#f3eeff;--faint:#e2d9ff}
+body{background:linear-gradient(180deg,#d9ccff 0%,#cbb8fb 45%,#bea7f3 100%) fixed}
+.bg-stars,.bg-aurora{display:none}
+#hud{background:rgba(196,180,248,.9);border-bottom:1px solid #a893ec}
+.logo-txt b{color:#2c1f63}.logo-txt span{color:#4a3a8a}
+.ov{background:rgba(190,170,245,.55);backdrop-filter:blur(6px)}
+.ov-card{background:#6a5abb;border:1px solid #a999ea;box-shadow:0 20px 50px rgba(60,35,140,.35)}
+.card{box-shadow:0 8px 22px rgba(70,45,150,.25)}
+#road{background:linear-gradient(180deg,#8f7ce0 0%,#9a84e2 55%,#a88cd8 100%);border:1px solid #a999ea}
+#road::before{opacity:.45}
+.asphalt{background:#3e3470;border-top:3px solid #5a4d96}
+.ans:hover:not(:disabled){background:#8576d2}
+.ans .letter,.ev-art,.crew-art{background:#5446a3}
+#feedback{background:rgba(61,220,132,.2)}#feedback.bad{background:rgba(255,77,94,.2)}
+.subtitle{color:#fff}
+/* sharp, narrow label outline: no blur */
+.crew-name,.lu span:not(.sticker),.cert .who{color:#fff!important;
+  text-shadow:-1px 0 0 #e9b800,1px 0 0 #e9b800,0 -1px 0 #e9b800,0 1px 0 #e9b800,0 0 2px rgba(255,211,77,.8)!important}
+
+#feedback.bad .fb-title{color:#ffe0e4}#feedback .fb-title{color:#c9ffe0}
+
+/* =================== LIGHT LAVENDER THEME =================== */
+:root{--asphalt:#ece5ff;--asphalt2:#efe9ff;--surface:#faf7ff;--surface2:#f1ebff;--line:#d6caf7;--line2:#bfaef0;--ink:#24184f;--dim:#3f3373;--faint:#6b5ea3}
+body{background:linear-gradient(180deg,#efe8ff 0%,#e4d9ff 50%,#d8caff 100%) fixed;color:var(--ink)}
+#hud{background:rgba(239,232,255,.92);border-bottom:1px solid var(--line)}
+.logo-txt b{color:var(--ink)}.logo-txt span{color:var(--faint)}
+.pill,.hud-btn,#moodbar{background:#fff;border:1px solid var(--line);color:var(--ink)}
+#kudosPill .pv{color:#b07400}#beadsPill .pv{color:#c2187a}#streakPill .pv{color:#0e8a48}
+.calm-wrap label,#calmLabel{color:var(--ink)}
+.calm-track{background:var(--surface2);border:1px solid var(--line)}
+.cig-chip{background:var(--surface2);border:1px solid var(--line);color:var(--ink)}
+.card{background:var(--surface);border:1px solid var(--line);box-shadow:0 6px 20px rgba(110,80,200,.12)}
+.crew-art,.ev-art,.ans .letter{background:var(--surface2)!important;border:1px solid var(--line)!important}
+.sj .crew-art{background:radial-gradient(circle at 50% 35%,#dcfbe9,#f1ebff 75%)!important}
+.crew-quip,.ev-text,.fb-x,.review .rq,.mrow,.howto div,.subtitle{color:var(--dim)!important}
+.howto div{background:var(--surface2)!important;border:1px solid var(--line)!important}
+.howto div b,.ev-title,#qText,.ans,.choice{color:var(--ink)!important}
+.ans,.choice{background:#fff!important;border:1.5px solid var(--line)!important}
+.ans:hover:not(:disabled),.choice:hover:not(:disabled){background:#f3edff!important;border-color:#a78bfa!important}
+.ans .letter{color:#6d28d9!important}
+.ans.right{background:#e3f9ec!important;border-color:#2fbf71!important}.ans.right .letter{background:#2fbf71!important;color:#fff!important}
+.ans.wrongPick{background:#ffe8eb!important;border-color:#ff4d5e!important}.ans.wrongPick .letter{background:#ff4d5e!important;color:#fff!important}
+.ans.eliminated{opacity:.35}
+#feedback{background:#e9faf0!important;border-color:#2fbf71}#feedback.bad{background:#fff0f2!important;border-color:#ff4d5e}
+#feedback .fb-title{color:#0e8a48!important}#feedback.bad .fb-title{color:#c81e33!important}
+.fb-x b{color:#8a4b00!important}.fb-src{color:var(--faint)!important}
+.q-num{color:var(--faint)}#timerText{color:var(--ink)}
+.timer-bg{stroke:var(--line)}
+#road{background:linear-gradient(180deg,#d9ccff 0%,#e3d6ff 55%,#f0dcef 100%)!important;border:1px solid var(--line)!important}
+#road::before{opacity:.35}
+.asphalt{background:#4a4560!important;border-top:3px solid #6a6585!important}
+.mile span{color:var(--ink)!important;text-shadow:0 1px 0 rgba(255,255,255,.7)!important}
+#roadTitle{color:#a0156a;text-shadow:none}
+#roadChip{background:#fff;border:1px solid var(--line);color:#8a4b00}
+.ov{background:rgba(220,208,255,.6)!important}
+.ov-card{background:var(--surface)!important;border:1px solid var(--line2)!important;box-shadow:0 20px 50px rgba(110,80,200,.25)!important}
+h1.game-title{background:linear-gradient(90deg,#d6337f,#7c3aed,#0f9b8e)!important;-webkit-background-clip:text!important;background-clip:text!important}
+.jeff-note{color:#7a4a00!important;background:#fff8e6!important;border-color:#e8b04a!important}
+.fineprint{color:var(--faint)!important}
+.diff-opt span{background:#fff!important;color:var(--dim)!important;border-color:var(--line)!important}
+.diff-opt span small{color:var(--faint)!important}
+.diff-opt input:checked+span{background:#e3f9ec!important;border-color:#2fbf71!important;color:var(--ink)!important}
+.btn.ghost{background:#fff!important;border:2px solid var(--line)!important;color:var(--ink)!important;box-shadow:0 5px 0 var(--line)!important}
+.ev-outcome{background:#fff8e6!important;color:var(--ink)}
+#logCard h3{color:var(--ink)!important}
+#logList li{background:var(--surface2)!important;color:var(--dim)!important}#logList li b{color:var(--ink)}
+.cert{background:#fffaf0}.cert h2{color:#b07400}.cert .prov{color:#a8600a}.cert p{color:var(--dim)}
+.rs,.review,.gq,.gsign{background:var(--surface2)!important;border:1px solid var(--line)!important}
+.rs b{color:#b07400}.rs.grade b{color:#0e8a48}
+.mastery h3,.review h3{color:#5b21b6}
+.gq-head{color:var(--ink)}.gq-body .gx{color:var(--ink)}.gsign b{color:#a8600a}.gsign span{color:var(--dim)}
+#garageSearch{background:#fff;color:var(--ink);border-color:var(--line)}
+.gtab,.chip{background:#fff;color:var(--dim);border-color:var(--line)}
+.gar-head h2{color:#a8600a}
+#toast{background:#fff;color:var(--ink)}
+.floater{text-shadow:0 1px 0 #fff,0 0 6px rgba(255,255,255,.9)}
+.f-good{color:#0e8a48}.f-bad{color:#d61f36}.f-bead{color:#c2187a}.f-gold{color:#a8600a}.f-calm{color:#1d6fb8}
+.lu svg{filter:drop-shadow(0 8px 14px rgba(110,80,200,.25))!important}
+/* name pills: white text, thin yellow outline + glow at 50% */
+.crew-name,.lu span.nm,.cert .who{text-shadow:none!important;color:inherit!important}
+.nm{display:inline-block;background:#4c3a99;color:#fff!important;font-family:var(--body);font-weight:900;letter-spacing:.8px;text-transform:uppercase;padding:4px 11px;border-radius:9px;line-height:1.2;
+  text-shadow:-1px 0 0 rgba(255,211,77,.5),1px 0 0 rgba(255,211,77,.5),0 -1px 0 rgba(255,211,77,.5),0 1px 0 rgba(255,211,77,.5),0 0 3px rgba(255,211,77,.5)!important}
+.crew-name small{display:block;margin-top:6px;color:var(--faint)!important}
+.lu span.nm{font-size:12px;margin-top:10px}
+.cert .who .nm{font-size:clamp(16px,3vw,22px);padding:6px 16px}
+
+
+.lu span.nm,.crew-name .nm,.cert .who .nm{color:#fff!important;display:inline-block!important;width:auto!important}
+.lu{display:flex;flex-direction:column;align-items:center}
 /* ---------- responsive ---------- */
 @media (max-width:1100px){
   #main{grid-template-columns:1fr}
@@ -423,52 +592,85 @@ h1.game-title{font-family:var(--disp);font-size:clamp(24px,4.6vw,42px);line-heig
     </g>
   </symbol>
 
-  <!-- JENNIFER : curls to mid-back, blue-green eyes -->
-  <symbol id="jennifer" viewBox="0 0 200 220">
-    <g fill="#3a2318">
-      <circle cx="100" cy="70" r="56"/><circle cx="58" cy="110" r="25"/><circle cx="142" cy="110" r="25"/>
-      <circle cx="52" cy="148" r="22"/><circle cx="148" cy="148" r="22"/><circle cx="60" cy="182" r="20"/><circle cx="140" cy="182" r="20"/>
-      <circle cx="76" cy="204" r="16"/><circle cx="124" cy="204" r="16"/><circle cx="100" cy="210" r="15"/>
-    </g>
-    <path d="M52,140 q6,10 -2,18 M148,140 q-6,10 2,18 M64,176 q7,8 0,16 M136,176 q-7,8 0,16" stroke="#7a4e36" stroke-width="3" fill="none" stroke-linecap="round"/>
-    <rect x="91" y="118" width="18" height="30" rx="7" fill="#e9b58c"/>
-    <path d="M38,220 Q44,162 100,154 Q156,162 162,220 Z" fill="#3f6fa8"/>
-    <path d="M84,158 L100,178 L116,158 L112,152 L88,152 Z" fill="#ff4fa3"/>
-    <path d="M70,162 L84,158 L88,172 Z M130,162 L116,158 L112,172 Z" fill="#2e5484"/>
-    <ellipse cx="100" cy="86" rx="35" ry="39" fill="#f2c49c"/>
-    <g fill="#3a2318">
-      <circle cx="68" cy="52" r="17"/><circle cx="88" cy="43" r="17"/><circle cx="112" cy="43" r="17"/><circle cx="132" cy="52" r="17"/>
-      <circle cx="61" cy="72" r="13"/><circle cx="139" cy="72" r="13"/><circle cx="57" cy="96" r="12"/><circle cx="143" cy="96" r="12"/>
-      <circle cx="55" cy="120" r="11"/><circle cx="145" cy="120" r="11"/>
-    </g>
-    <path d="M74,46 q8,-6 14,2 M104,40 q8,-4 14,3 M60,66 q6,-6 12,-1 M128,64 q7,-5 12,1" stroke="#7a4e36" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-    <g><rect x="71" y="29" width="25" height="14" rx="6" fill="#0f0d14"/><rect x="104" y="29" width="25" height="14" rx="6" fill="#0f0d14"/><path d="M96,35 h8" stroke="#0f0d14" stroke-width="3"/><path d="M76,33 l6,0 M109,33 l6,0" stroke="#6c6a80" stroke-width="2" stroke-linecap="round"/></g>
-    <circle cx="57" cy="107" r="5" fill="none" stroke="#ffd34d" stroke-width="2.5"/>
-    <circle cx="143" cy="107" r="5" fill="none" stroke="#ffd34d" stroke-width="2.5"/>
-    <path d="M76,72 Q85,67 93,72 M107,72 Q115,67 124,72" stroke="#1c1626" stroke-width="3" fill="none" stroke-linecap="round"/>
-    <ellipse cx="85" cy="86" rx="9.5" ry="7.5" fill="#fff"/><ellipse cx="115" cy="86" rx="9.5" ry="7.5" fill="#fff"/>
-    <circle cx="85" cy="87" r="5.4" fill="#2fd4c0"/><circle cx="115" cy="87" r="5.4" fill="#2fd4c0"/>
-    <circle cx="85" cy="87" r="2.6" fill="#12262b"/><circle cx="115" cy="87" r="2.6" fill="#12262b"/>
-    <circle cx="87" cy="85" r="1.5" fill="#fff"/><circle cx="117" cy="85" r="1.5" fill="#fff"/>
-    <path d="M76,82 l-4,-3 M78,80 l-3,-4 M124,82 l4,-3 M122,80 l3,-4" stroke="#1c1626" stroke-width="2" stroke-linecap="round"/>
-    <path d="M99,92 q3,6 -1,9" stroke="#d99a6c" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-    <ellipse cx="72" cy="101" rx="6.5" ry="4" fill="#ff8fae" opacity=".55"/><ellipse cx="128" cy="101" rx="6.5" ry="4" fill="#ff8fae" opacity=".55"/>
-    <path style="display:var(--ms,block)" d="M88,108 Q100,119 112,108" stroke="#d4526e" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-    <path style="display:var(--mf,none)" d="M90,112 L110,112" stroke="#d4526e" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-    <path style="display:var(--mo,none)" d="M88,115 Q100,105 112,115" stroke="#d4526e" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-    <g style="display:var(--steam,none)">
-      <path d="M138,58 l7,-7 M141,62 l8,-4" stroke="#ff4d5e" stroke-width="3" stroke-linecap="round"/>
-      <circle class="smokepuff" cx="66" cy="30" r="6" fill="#bcaedf" opacity=".7"/>
-      <circle class="smokepuff p2" cx="134" cy="26" r="7" fill="#bcaedf" opacity=".7"/>
-    </g>
-    <g style="display:var(--cig,none)">
-      <g transform="rotate(8 112 110)"><rect x="112" y="108" width="26" height="5" rx="2" fill="#f5efff"/><rect x="134" y="108" width="5" height="5" rx="2" fill="#ffb020"/></g>
-      <circle class="smokepuff" cx="142" cy="102" r="4" fill="#cfc6e0" opacity=".8"/>
-      <circle class="smokepuff p2" cx="146" cy="94" r="5" fill="#cfc6e0" opacity=".6"/>
-    </g>
-  </symbol>
+  <!-- JENNIFER : avatar portrait -->
+  <symbol id="jennifer" viewBox="0 0 200 230">
+  <defs>
+    <radialGradient id="jSkin" cx="48%" cy="38%" r="66%"><stop offset="0%" stop-color="#ffeadf"/><stop offset="60%" stop-color="#f9cfb7"/><stop offset="100%" stop-color="#eaa98c"/></radialGradient>
+    <radialGradient id="jHair" cx="45%" cy="18%" r="95%"><stop offset="0%" stop-color="#3e3035"/><stop offset="55%" stop-color="#1d1619"/><stop offset="100%" stop-color="#0e0a0c"/></radialGradient>
+    <radialGradient id="jIris" cx="50%" cy="42%" r="58%"><stop offset="0%" stop-color="#e2fbff"/><stop offset="30%" stop-color="#6fd8fa"/><stop offset="75%" stop-color="#1c95d6"/><stop offset="100%" stop-color="#0b4f88"/></radialGradient>
+    <linearGradient id="jTop" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5fb2ee"/><stop offset="100%" stop-color="#2f70b4"/></linearGradient>
+    <linearGradient id="jJeans" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#3b4f7d"/><stop offset="100%" stop-color="#2a3a60"/></linearGradient>
+    <linearGradient id="jLip" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ec9384"/><stop offset="100%" stop-color="#d4736a"/></linearGradient>
+    <clipPath id="jEL"><path d="M73,87 Q85,74 97,85 Q86,98 73,87 Z"/></clipPath>
+    <clipPath id="jER"><path d="M103,85 Q115,74 127,87 Q114,98 103,85 Z"/></clipPath>
+  </defs>
+  <!-- shadow -->
+  <ellipse cx="100" cy="222" rx="36" ry="5" fill="#000" opacity=".12"/>
+  <!-- back hair -->
+  <path d="M54,92 C48,54 72,30 100,30 C128,30 152,54 146,92 C152,116 156,140 152,162 C150,176 142,184 132,186 L68,186 C58,184 50,176 48,162 C44,140 48,116 54,92 Z" fill="url(#jHair)"/>
+  <g fill="none" stroke="#1a1316" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M56.0,90.0 L57.5,90.7 L58.9,91.7 L60.2,92.8 L61.1,94.2 L61.7,95.6 L61.8,97.0 L61.6,98.5 L61.0,100.0 L60.0,101.3 L58.7,102.4 L57.3,103.4 L55.7,104.1 L54.1,104.6 L52.6,104.9 L51.4,105.0 L50.4,105.0 L49.8,104.8 L49.5,104.5 L49.7,104.3 L50.3,104.2 L51.2,104.1 L52.4,104.2 L53.8,104.5 L55.4,105.0 L56.9,105.7 L58.3,106.7 L59.5,107.8 L60.4,109.2 L61.0,110.6 L61.2,112.0 L61.0,113.5 L60.3,115.0 L59.4,116.3 L58.1,117.4 L56.6,118.4 L55.0,119.1 L53.5,119.6 L52.0,119.9 L50.7,120.0 L49.7,120.0 L49.1,119.8 L48.9,119.5 L49.1,119.3 L49.6,119.2 L50.6,119.1 L51.8,119.2 L53.2,119.5 L54.7,120.0 L56.2,120.7 L57.7,121.7 L58.9,122.8 L59.8,124.1 L60.4,125.6 L60.6,127.0 L60.3,128.5 L59.7,129.9 L58.7,131.3 L57.5,132.4 L56.0,133.4 L54.4,134.1 L52.8,134.6 L51.3,134.9 L50.1,135.0 L49.1,135.0 L48.5,134.8 L48.2,134.6 L48.4,134.3 L49.0,134.2 L49.9,134.1 L51.1,134.2 L52.6,134.5 L54.1,135.0 L55.6,135.7 L57.0,136.7 L58.2,137.8 L59.2,139.2 L59.7,140.6 L59.9,142.1 L59.7,143.5 L59.1,144.9 L58.1,146.3 L56.8,147.4 L55.3,148.4 L53.8,149.1 L52.2,149.6 L50.7,149.9 L49.4,150.0 L48.5,150.0 L47.8,149.8 L47.6,149.6 L47.8,149.3 L48.4,149.2 L49.3,149.1 L50.5,149.2 L51.9,149.5 L53.4,150.0 L55.0,150.7 L56.4,151.7 L57.6,152.8 L58.5,154.2 L59.1,155.6 L59.3,157.1 L59.0,158.5 L58.4,159.9 L57.4,161.3 L56.2,162.4 L54.7,163.4 L53.1,164.1 L51.5,164.6 L50.1,164.9 L48.8,165.0 L47.8,164.9 L47.2,164.8 L47.0,164.6 L47.1,164.3 L47.7,164.2 L48.6,164.1 L49.9,164.2 L51.3,164.5 L52.8,165.0 L54.3,165.7 L55.7,166.7 L57.0,167.8 L57.9,169.2 L58.5,170.6 L58.6,172.1 L58.4,173.5 L57.8,174.9 L56.8,176.3 L55.5,177.4 L54.1,178.4 L52.5,179.1 L50.9,179.6 L49.4,179.9 L48.2,180.0 L47.2,179.9 L46.6,179.8 L46.3,179.6 L46.5,179.3 L47.1,179.2 L48.0,179.1 L49.2,179.2 L50.6,179.5 L52.2,180.0 L53.7,180.7 L55.1,181.7 L56.3,182.8 L57.2,184.2 L57.8,185.6 L58.0,187.1"/><path d="M64.0,104.0 L62.4,104.7 L61.0,105.6 L59.7,106.7 L58.7,108.0 L58.1,109.4 L57.9,110.8 L58.1,112.2 L58.6,113.6 L59.6,114.9 L60.8,116.0 L62.2,116.9 L63.8,117.6 L65.3,118.1 L66.7,118.3 L67.9,118.4 L68.9,118.3 L69.4,118.1 L69.6,117.8 L69.4,117.5 L68.8,117.3 L67.8,117.2 L66.6,117.3 L65.1,117.5 L63.5,118.0 L61.9,118.7 L60.5,119.6 L59.2,120.7 L58.2,122.0 L57.6,123.4 L57.4,124.8 L57.6,126.2 L58.2,127.6 L59.1,128.9 L60.3,130.0 L61.7,130.9 L63.3,131.6 L64.8,132.1 L66.2,132.3 L67.4,132.4 L68.4,132.3 L69.0,132.1 L69.1,131.8 L68.9,131.5 L68.3,131.3 L67.3,131.2 L66.1,131.3 L64.6,131.5 L63.0,132.0 L61.4,132.7 L60.0,133.6 L58.7,134.7 L57.7,136.0 L57.1,137.4 L56.9,138.8 L57.1,140.2 L57.7,141.6 L58.6,142.9 L59.8,144.0 L61.2,144.9 L62.8,145.6 L64.3,146.1 L65.7,146.3 L67.0,146.4 L67.9,146.3 L68.5,146.1 L68.7,145.8 L68.4,145.5 L67.8,145.3 L66.8,145.2 L65.6,145.3 L64.1,145.5 L62.5,146.0 L61.0,146.7 L59.5,147.6 L58.2,148.7 L57.3,150.0 L56.6,151.4 L56.4,152.8 L56.6,154.2 L57.2,155.6 L58.1,156.9 L59.3,158.0 L60.8,158.9 L62.3,159.6 L63.8,160.1 L65.2,160.3 L66.5,160.4 L67.4,160.3 L68.0,160.1 L68.2,159.8 L67.9,159.5 L67.3,159.3 L66.3,159.2 L65.1,159.3 L63.6,159.5 L62.0,160.0 L60.5,160.7 L59.0,161.6 L57.7,162.7 L56.8,164.0 L56.1,165.4 L55.9,166.8 L56.1,168.2 L56.7,169.6 L57.6,170.9 L58.8,172.0 L60.3,172.9 L61.8,173.6 L63.3,174.1 L64.8,174.3 L66.0,174.4 L66.9,174.3 L67.5,174.1 L67.7,173.8 L67.4,173.5 L66.8,173.3 L65.9,173.2 L64.6,173.3 L63.1,173.5 L61.6,174.0 L60.0,174.7 L58.5,175.6 L57.2,176.7 L56.3,178.0 L55.7,179.4 L55.4,180.8 L55.6,182.2 L56.2,183.6 L57.1,184.9 L58.3,186.0 L59.8,186.9 L61.3,187.6 L62.8,188.1 L64.3,188.3 L65.5,188.4 L66.4,188.3 L67.0,188.1 L67.2,187.8 L67.0,187.5 L66.3,187.3 L65.4,187.2 L64.1,187.3 L62.6,187.5 L61.1,188.0 L59.5,188.7 L58.0,189.6 L56.8,190.7"/><path d="M50.0,116.0 L51.4,116.7 L52.7,117.6 L53.8,118.6 L54.7,119.8 L55.2,121.2 L55.3,122.5 L55.1,123.9 L54.5,125.2 L53.6,126.4 L52.5,127.5 L51.1,128.4 L49.7,129.1 L48.2,129.5 L46.9,129.8 L45.7,129.9 L44.8,129.9 L44.2,129.7 L44.0,129.5 L44.2,129.3 L44.7,129.2 L45.5,129.1 L46.6,129.2 L47.9,129.5 L49.3,130.0 L50.7,130.7 L52.0,131.6 L53.1,132.6 L54.0,133.8 L54.5,135.2 L54.7,136.5 L54.5,137.9 L53.9,139.2 L53.0,140.4 L51.8,141.5 L50.5,142.4 L49.0,143.1 L47.6,143.5 L46.2,143.8 L45.0,143.9 L44.1,143.9 L43.6,143.7 L43.3,143.5 L43.5,143.3 L44.0,143.2 L44.9,143.1 L46.0,143.2 L47.3,143.5 L48.7,144.0 L50.1,144.7 L51.4,145.6 L52.5,146.6 L53.3,147.8 L53.9,149.2 L54.0,150.5 L53.8,151.9 L53.2,153.2 L52.3,154.4 L51.2,155.5 L49.8,156.4 L48.3,157.1 L46.9,157.5 L45.5,157.8 L44.4,157.9 L43.5,157.9 L42.9,157.7 L42.7,157.5 L42.8,157.3 L43.4,157.2 L44.2,157.1 L45.3,157.2 L46.6,157.5 L48.0,158.0 L49.4,158.7 L50.7,159.6 L51.8,160.6 L52.7,161.8 L53.2,163.2 L53.4,164.5 L53.1,165.9 L52.6,167.2 L51.7,168.4 L50.5,169.5 L49.1,170.4 L47.7,171.1 L46.2,171.5 L44.9,171.8 L43.7,171.9 L42.8,171.9 L42.2,171.7 L42.0,171.5 L42.2,171.3 L42.7,171.2 L43.6,171.1 L44.7,171.2 L46.0,171.5 L47.4,172.0 L48.8,172.7 L50.1,173.6 L51.2,174.6 L52.0,175.8 L52.5,177.2 L52.7,178.5 L52.5,179.9 L51.9,181.2 L51.0,182.4 L49.8,183.5 L48.5,184.4 L47.0,185.1 L45.6,185.5"/><path d="M144.0,90.0 L142.5,90.7 L141.1,91.7 L139.8,92.8 L138.9,94.2 L138.3,95.6 L138.2,97.0 L138.4,98.5 L139.0,100.0 L140.0,101.3 L141.3,102.4 L142.7,103.4 L144.3,104.1 L145.9,104.6 L147.4,104.9 L148.6,105.0 L149.6,105.0 L150.2,104.8 L150.5,104.5 L150.3,104.3 L149.7,104.2 L148.8,104.1 L147.6,104.2 L146.2,104.5 L144.6,105.0 L143.1,105.7 L141.7,106.7 L140.5,107.8 L139.6,109.2 L139.0,110.6 L138.8,112.0 L139.0,113.5 L139.7,115.0 L140.6,116.3 L141.9,117.4 L143.4,118.4 L145.0,119.1 L146.5,119.6 L148.0,119.9 L149.3,120.0 L150.3,120.0 L150.9,119.8 L151.1,119.5 L150.9,119.3 L150.4,119.2 L149.4,119.1 L148.2,119.2 L146.8,119.5 L145.3,120.0 L143.8,120.7 L142.3,121.7 L141.1,122.8 L140.2,124.1 L139.6,125.6 L139.4,127.0 L139.7,128.5 L140.3,129.9 L141.3,131.3 L142.5,132.4 L144.0,133.4 L145.6,134.1 L147.2,134.6 L148.7,134.9 L149.9,135.0 L150.9,135.0 L151.5,134.8 L151.8,134.6 L151.6,134.3 L151.0,134.2 L150.1,134.1 L148.9,134.2 L147.4,134.5 L145.9,135.0 L144.4,135.7 L143.0,136.7 L141.8,137.8 L140.8,139.2 L140.3,140.6 L140.1,142.1 L140.3,143.5 L140.9,144.9 L141.9,146.3 L143.2,147.4 L144.7,148.4 L146.2,149.1 L147.8,149.6 L149.3,149.9 L150.6,150.0 L151.5,150.0 L152.2,149.8 L152.4,149.6 L152.2,149.3 L151.6,149.2 L150.7,149.1 L149.5,149.2 L148.1,149.5 L146.6,150.0 L145.0,150.7 L143.6,151.7 L142.4,152.8 L141.5,154.2 L140.9,155.6 L140.7,157.1 L141.0,158.5 L141.6,159.9 L142.6,161.3 L143.8,162.4 L145.3,163.4 L146.9,164.1 L148.5,164.6 L149.9,164.9 L151.2,165.0 L152.2,164.9 L152.8,164.8 L153.0,164.6 L152.9,164.3 L152.3,164.2 L151.4,164.1 L150.1,164.2 L148.7,164.5 L147.2,165.0 L145.7,165.7 L144.3,166.7 L143.0,167.8 L142.1,169.2 L141.5,170.6 L141.4,172.1 L141.6,173.5 L142.2,174.9 L143.2,176.3 L144.5,177.4 L145.9,178.4 L147.5,179.1 L149.1,179.6 L150.6,179.9 L151.8,180.0 L152.8,179.9 L153.4,179.8 L153.7,179.6 L153.5,179.3 L152.9,179.2 L152.0,179.1 L150.8,179.2 L149.4,179.5 L147.8,180.0 L146.3,180.7 L144.9,181.7 L143.7,182.8 L142.8,184.2 L142.2,185.6 L142.0,187.1"/><path d="M136.0,104.0 L137.6,104.7 L139.0,105.6 L140.3,106.7 L141.3,108.0 L141.9,109.4 L142.1,110.8 L141.9,112.2 L141.4,113.6 L140.4,114.9 L139.2,116.0 L137.8,116.9 L136.2,117.6 L134.7,118.1 L133.3,118.3 L132.1,118.4 L131.1,118.3 L130.6,118.1 L130.4,117.8 L130.6,117.5 L131.2,117.3 L132.2,117.2 L133.4,117.3 L134.9,117.5 L136.5,118.0 L138.1,118.7 L139.5,119.6 L140.8,120.7 L141.8,122.0 L142.4,123.4 L142.6,124.8 L142.4,126.2 L141.8,127.6 L140.9,128.9 L139.7,130.0 L138.3,130.9 L136.7,131.6 L135.2,132.1 L133.8,132.3 L132.6,132.4 L131.6,132.3 L131.0,132.1 L130.9,131.8 L131.1,131.5 L131.7,131.3 L132.7,131.2 L133.9,131.3 L135.4,131.5 L137.0,132.0 L138.6,132.7 L140.0,133.6 L141.3,134.7 L142.3,136.0 L142.9,137.4 L143.1,138.8 L142.9,140.2 L142.3,141.6 L141.4,142.9 L140.2,144.0 L138.8,144.9 L137.2,145.6 L135.7,146.1 L134.3,146.3 L133.0,146.4 L132.1,146.3 L131.5,146.1 L131.3,145.8 L131.6,145.5 L132.2,145.3 L133.2,145.2 L134.4,145.3 L135.9,145.5 L137.5,146.0 L139.0,146.7 L140.5,147.6 L141.8,148.7 L142.7,150.0 L143.4,151.4 L143.6,152.8 L143.4,154.2 L142.8,155.6 L141.9,156.9 L140.7,158.0 L139.2,158.9 L137.7,159.6 L136.2,160.1 L134.8,160.3 L133.5,160.4 L132.6,160.3 L132.0,160.1 L131.8,159.8 L132.1,159.5 L132.7,159.3 L133.7,159.2 L134.9,159.3 L136.4,159.5 L138.0,160.0 L139.5,160.7 L141.0,161.6 L142.3,162.7 L143.2,164.0 L143.9,165.4 L144.1,166.8 L143.9,168.2 L143.3,169.6 L142.4,170.9 L141.2,172.0 L139.7,172.9 L138.2,173.6 L136.7,174.1 L135.2,174.3 L134.0,174.4 L133.1,174.3 L132.5,174.1 L132.3,173.8 L132.6,173.5 L133.2,173.3 L134.1,173.2 L135.4,173.3 L136.9,173.5 L138.4,174.0 L140.0,174.7 L141.5,175.6 L142.8,176.7 L143.7,178.0 L144.3,179.4 L144.6,180.8 L144.4,182.2 L143.8,183.6 L142.9,184.9 L141.7,186.0 L140.2,186.9 L138.7,187.6 L137.2,188.1 L135.7,188.3 L134.5,188.4 L133.6,188.3 L133.0,188.1 L132.8,187.8 L133.0,187.5 L133.7,187.3 L134.6,187.2 L135.9,187.3 L137.4,187.5 L138.9,188.0 L140.5,188.7 L142.0,189.6 L143.2,190.7"/><path d="M150.0,116.0 L148.6,116.7 L147.3,117.6 L146.2,118.6 L145.3,119.8 L144.8,121.2 L144.7,122.5 L144.9,123.9 L145.5,125.2 L146.4,126.4 L147.5,127.5 L148.9,128.4 L150.3,129.1 L151.8,129.5 L153.1,129.8 L154.3,129.9 L155.2,129.9 L155.8,129.7 L156.0,129.5 L155.8,129.3 L155.3,129.2 L154.5,129.1 L153.4,129.2 L152.1,129.5 L150.7,130.0 L149.3,130.7 L148.0,131.6 L146.9,132.6 L146.0,133.8 L145.5,135.2 L145.3,136.5 L145.5,137.9 L146.1,139.2 L147.0,140.4 L148.2,141.5 L149.5,142.4 L151.0,143.1 L152.4,143.5 L153.8,143.8 L155.0,143.9 L155.9,143.9 L156.4,143.7 L156.7,143.5 L156.5,143.3 L156.0,143.2 L155.1,143.1 L154.0,143.2 L152.7,143.5 L151.3,144.0 L149.9,144.7 L148.6,145.6 L147.5,146.6 L146.7,147.8 L146.1,149.2 L146.0,150.5 L146.2,151.9 L146.8,153.2 L147.7,154.4 L148.8,155.5 L150.2,156.4 L151.7,157.1 L153.1,157.5 L154.5,157.8 L155.6,157.9 L156.5,157.9 L157.1,157.7 L157.3,157.5 L157.2,157.3 L156.6,157.2 L155.8,157.1 L154.7,157.2 L153.4,157.5 L152.0,158.0 L150.6,158.7 L149.3,159.6 L148.2,160.6 L147.3,161.8 L146.8,163.2 L146.6,164.5 L146.9,165.9 L147.4,167.2 L148.3,168.4 L149.5,169.5 L150.9,170.4 L152.3,171.1 L153.8,171.5 L155.1,171.8 L156.3,171.9 L157.2,171.9 L157.8,171.7 L158.0,171.5 L157.8,171.3 L157.3,171.2 L156.4,171.1 L155.3,171.2 L154.0,171.5 L152.6,172.0 L151.2,172.7 L149.9,173.6 L148.8,174.6 L148.0,175.8 L147.5,177.2 L147.3,178.5 L147.5,179.9 L148.1,181.2 L149.0,182.4 L150.2,183.5 L151.5,184.4 L153.0,185.1 L154.4,185.5"/></g>
+  <g fill="none" stroke="#6a5660" stroke-width="1.4" stroke-linecap="round" opacity=".7"><path d="M57.2,91.0 L58.2,91.7 L59.1,92.5 L59.9,93.5 L60.5,94.6 L60.9,95.8 L61.0,97.0 L60.9,98.1 L60.4,99.3 L59.8,100.4 L58.9,101.4 L57.9,102.2 L56.8,102.9 L55.8,103.5 L54.8,103.9 L53.9,104.1 L53.3,104.3 L52.8,104.4 L52.7,104.5 L52.8,104.5 L53.2,104.6 L53.8,104.8 L54.6,105.0 L55.5,105.4 L56.5,106.0 L57.5,106.7 L58.4,107.5 L59.2,108.5 L59.8,109.6 L60.2,110.8 L60.3,112.0 L60.2,113.1 L59.7,114.3 L59.1,115.4 L58.2,116.4 L57.2,117.2 L56.1,117.9 L55.1,118.5 L54.1,118.9 L53.2,119.1 L52.6,119.3 L52.1,119.4 L52.0,119.5 L52.1,119.5 L52.5,119.6 L53.1,119.8 L53.9,120.0 L54.8,120.4 L55.8,121.0 L56.8,121.7 L57.7,122.5 L58.5,123.5 L59.1,124.6 L59.5,125.8 L59.6,127.0 L59.5,128.1 L59.0,129.3 L58.4,130.4 L57.5,131.4 L56.5,132.2 L55.4,132.9 L54.4,133.5 L53.4,133.9 L52.5,134.1 L51.9,134.3 L51.4,134.4 L51.3,134.5 L51.4,134.5 L51.8,134.6 L52.4,134.8 L53.2,135.0 L54.1,135.4 L55.1,136.0 L56.1,136.7 L57.0,137.5 L57.8,138.5 L58.4,139.6 L58.8,140.8 L58.9,141.9 L58.8,143.1 L58.3,144.3 L57.7,145.4 L56.8,146.4 L55.8,147.2 L54.7,147.9 L53.7,148.5 L52.7,148.9 L51.8,149.1 L51.2,149.3 L50.7,149.4 L50.6,149.5 L50.7,149.5 L51.0,149.6 L51.7,149.8 L52.5,150.0 L53.4,150.4 L54.4,151.0 L55.4,151.7 L56.3,152.5 L57.1,153.5 L57.7,154.6 L58.1,155.8 L58.2,156.9 L58.1,158.1 L57.6,159.3 L57.0,160.4 L56.1,161.4 L55.1,162.2 L54.0,162.9 L53.0,163.5 L52.0,163.9 L51.1,164.1 L50.5,164.3 L50.0,164.4 L49.9,164.5 L50.0,164.5 L50.3,164.6 L51.0,164.8 L51.8,165.0 L52.7,165.4 L53.7,166.0 L54.7,166.7 L55.6,167.5 L56.4,168.5 L57.0,169.6 L57.4,170.8 L57.5,171.9 L57.4,173.1 L56.9,174.3 L56.3,175.4 L55.4,176.4 L54.4,177.2 L53.3,177.9 L52.3,178.5 L51.3,178.9 L50.4,179.1 L49.8,179.3 L49.3,179.4"/><path d="M65.2,105.0 L64.1,105.7 L63.2,106.5 L62.3,107.4 L61.6,108.4 L61.2,109.5 L61.1,110.7 L61.2,111.9 L61.6,113.0 L62.2,114.0 L63.0,114.9 L63.9,115.7 L64.9,116.4 L65.9,116.9 L66.9,117.3 L67.7,117.5 L68.3,117.6 L68.7,117.7 L68.8,117.7 L68.6,117.7 L68.2,117.8 L67.6,117.9 L66.7,118.1 L65.7,118.5 L64.7,119.0 L63.6,119.7 L62.6,120.5 L61.8,121.4 L61.1,122.4 L60.7,123.5 L60.5,124.7 L60.6,125.9 L61.0,127.0 L61.6,128.0 L62.4,128.9 L63.4,129.7 L64.4,130.4 L65.4,130.9 L66.3,131.3 L67.1,131.5 L67.8,131.6 L68.1,131.7 L68.3,131.7 L68.1,131.7 L67.7,131.8 L67.0,131.9 L66.2,132.1 L65.2,132.5 L64.1,133.0 L63.1,133.7 L62.1,134.5 L61.2,135.4 L60.6,136.4 L60.1,137.5 L60.0,138.7 L60.1,139.9 L60.5,141.0 L61.1,142.0 L61.9,142.9 L62.8,143.7 L63.8,144.4 L64.9,144.9 L65.8,145.3 L66.6,145.5 L67.2,145.6 L67.6,145.7 L67.7,145.7 L67.6,145.7 L67.1,145.8 L66.5,145.9 L65.6,146.1 L64.6,146.5 L63.6,147.0 L62.5,147.7 L61.5,148.5 L60.7,149.4 L60.0,150.4 L59.6,151.5 L59.4,152.7 L59.6,153.9 L59.9,155.0 L60.5,156.0 L61.4,156.9 L62.3,157.7 L63.3,158.4 L64.3,158.9 L65.3,159.3 L66.1,159.5 L66.7,159.6 L67.1,159.7 L67.2,159.7 L67.0,159.7 L66.6,159.8 L65.9,159.9 L65.1,160.1 L64.1,160.5 L63.0,161.0 L62.0,161.7 L61.0,162.5 L60.1,163.4 L59.5,164.4 L59.1,165.5 L58.9,166.7 L59.0,167.9 L59.4,169.0 L60.0,170.0 L60.8,170.9 L61.8,171.7 L62.8,172.4 L63.8,172.9 L64.7,173.3 L65.5,173.5 L66.1,173.6 L66.5,173.7 L66.6,173.7 L66.5,173.7 L66.0,173.8 L65.4,173.9 L64.5,174.1 L63.6,174.5 L62.5,175.0 L61.4,175.7 L60.4,176.5 L59.6,177.4 L58.9,178.4 L58.5,179.5 L58.4,180.7 L58.5,181.9 L58.8,183.0 L59.5,184.0 L60.3,184.9 L61.2,185.7 L62.2,186.4 L63.2,186.9"/><path d="M51.2,117.0 L52.1,117.6 L52.9,118.4 L53.6,119.3 L54.1,120.3 L54.4,121.3 L54.5,122.4 L54.4,123.5 L54.0,124.6 L53.4,125.5 L52.6,126.4 L51.8,127.2 L50.8,127.8 L49.9,128.4 L49.0,128.8 L48.3,129.0 L47.7,129.2 L47.3,129.3 L47.1,129.4 L47.2,129.5 L47.5,129.6 L48.1,129.8 L48.8,130.1 L49.6,130.5 L50.5,131.0 L51.3,131.6 L52.1,132.4 L52.8,133.3 L53.4,134.3 L53.7,135.3 L53.8,136.4 L53.6,137.5 L53.2,138.6 L52.6,139.5 L51.9,140.4 L51.0,141.2 L50.1,141.8 L49.1,142.4 L48.3,142.8 L47.5,143.0 L46.9,143.2 L46.5,143.3 L46.4,143.4 L46.5,143.5 L46.8,143.6 L47.3,143.8 L48.0,144.1 L48.8,144.5 L49.7,145.0 L50.6,145.6 L51.4,146.4 L52.1,147.3 L52.6,148.3 L52.9,149.3 L53.0,150.4 L52.9,151.5 L52.5,152.6 L51.9,153.5 L51.1,154.4 L50.3,155.2 L49.3,155.8 L48.4,156.4 L47.5,156.8 L46.8,157.0 L46.2,157.2 L45.8,157.3 L45.6,157.4 L45.7,157.5 L46.0,157.6 L46.6,157.8 L47.3,158.1 L48.1,158.5 L49.0,159.0 L49.8,159.6 L50.6,160.4 L51.3,161.3 L51.9,162.3 L52.2,163.3 L52.3,164.4 L52.1,165.5 L51.7,166.6 L51.1,167.5 L50.4,168.4 L49.5,169.2 L48.6,169.8 L47.6,170.4 L46.8,170.8 L46.0,171.0 L45.4,171.2 L45.0,171.3 L44.9,171.4 L45.0,171.5 L45.3,171.6 L45.8,171.8 L46.5,172.1 L47.3,172.5 L48.2,173.0"/><path d="M145.2,91.0 L144.2,91.7 L143.3,92.5 L142.5,93.5 L141.9,94.6 L141.5,95.8 L141.4,97.0 L141.5,98.1 L142.0,99.3 L142.6,100.4 L143.5,101.4 L144.5,102.2 L145.6,102.9 L146.6,103.5 L147.6,103.9 L148.5,104.1 L149.1,104.3 L149.6,104.4 L149.7,104.5 L149.6,104.5 L149.2,104.6 L148.6,104.8 L147.8,105.0 L146.9,105.4 L145.9,106.0 L144.9,106.7 L144.0,107.5 L143.2,108.5 L142.6,109.6 L142.2,110.8 L142.1,112.0 L142.2,113.1 L142.7,114.3 L143.3,115.4 L144.2,116.4 L145.2,117.2 L146.3,117.9 L147.3,118.5 L148.3,118.9 L149.2,119.1 L149.8,119.3 L150.3,119.4 L150.4,119.5 L150.3,119.5 L149.9,119.6 L149.3,119.8 L148.5,120.0 L147.6,120.4 L146.6,121.0 L145.6,121.7 L144.7,122.5 L143.9,123.5 L143.3,124.6 L142.9,125.8 L142.8,127.0 L142.9,128.1 L143.4,129.3 L144.0,130.4 L144.9,131.4 L145.9,132.2 L147.0,132.9 L148.0,133.5 L149.0,133.9 L149.9,134.1 L150.5,134.3 L151.0,134.4 L151.1,134.5 L151.0,134.5 L150.6,134.6 L150.0,134.8 L149.2,135.0 L148.3,135.4 L147.3,136.0 L146.3,136.7 L145.4,137.5 L144.6,138.5 L144.0,139.6 L143.6,140.8 L143.5,141.9 L143.6,143.1 L144.1,144.3 L144.7,145.4 L145.6,146.4 L146.6,147.2 L147.7,147.9 L148.7,148.5 L149.7,148.9 L150.6,149.1 L151.2,149.3 L151.7,149.4 L151.8,149.5 L151.7,149.5 L151.4,149.6 L150.7,149.8 L149.9,150.0 L149.0,150.4 L148.0,151.0 L147.0,151.7 L146.1,152.5 L145.3,153.5 L144.7,154.6 L144.3,155.8 L144.2,156.9 L144.3,158.1 L144.8,159.3 L145.4,160.4 L146.3,161.4 L147.3,162.2 L148.4,162.9 L149.4,163.5 L150.4,163.9 L151.3,164.1 L151.9,164.3 L152.4,164.4 L152.5,164.5 L152.4,164.5 L152.1,164.6 L151.4,164.8 L150.6,165.0 L149.7,165.4 L148.7,166.0 L147.7,166.7 L146.8,167.5 L146.0,168.5 L145.4,169.6 L145.0,170.8 L144.9,171.9 L145.0,173.1 L145.5,174.3 L146.1,175.4 L147.0,176.4 L148.0,177.2 L149.1,177.9 L150.1,178.5 L151.1,178.9 L152.0,179.1 L152.6,179.3 L153.1,179.4"/><path d="M137.2,105.0 L138.3,105.7 L139.2,106.5 L140.1,107.4 L140.8,108.4 L141.2,109.5 L141.3,110.7 L141.2,111.9 L140.8,113.0 L140.2,114.0 L139.4,114.9 L138.5,115.7 L137.5,116.4 L136.5,116.9 L135.5,117.3 L134.7,117.5 L134.1,117.6 L133.7,117.7 L133.6,117.7 L133.8,117.7 L134.2,117.8 L134.8,117.9 L135.7,118.1 L136.7,118.5 L137.7,119.0 L138.8,119.7 L139.8,120.5 L140.6,121.4 L141.3,122.4 L141.7,123.5 L141.9,124.7 L141.8,125.9 L141.4,127.0 L140.8,128.0 L140.0,128.9 L139.0,129.7 L138.0,130.4 L137.0,130.9 L136.1,131.3 L135.3,131.5 L134.6,131.6 L134.3,131.7 L134.1,131.7 L134.3,131.7 L134.7,131.8 L135.4,131.9 L136.2,132.1 L137.2,132.5 L138.3,133.0 L139.3,133.7 L140.3,134.5 L141.2,135.4 L141.8,136.4 L142.3,137.5 L142.4,138.7 L142.3,139.9 L141.9,141.0 L141.3,142.0 L140.5,142.9 L139.6,143.7 L138.6,144.4 L137.5,144.9 L136.6,145.3 L135.8,145.5 L135.2,145.6 L134.8,145.7 L134.7,145.7 L134.8,145.7 L135.3,145.8 L135.9,145.9 L136.8,146.1 L137.8,146.5 L138.8,147.0 L139.9,147.7 L140.9,148.5 L141.7,149.4 L142.4,150.4 L142.8,151.5 L143.0,152.7 L142.8,153.9 L142.5,155.0 L141.9,156.0 L141.0,156.9 L140.1,157.7 L139.1,158.4 L138.1,158.9 L137.1,159.3 L136.3,159.5 L135.7,159.6 L135.3,159.7 L135.2,159.7 L135.4,159.7 L135.8,159.8 L136.5,159.9 L137.3,160.1 L138.3,160.5 L139.4,161.0 L140.4,161.7 L141.4,162.5 L142.3,163.4 L142.9,164.4 L143.3,165.5 L143.5,166.7 L143.4,167.9 L143.0,169.0 L142.4,170.0 L141.6,170.9 L140.6,171.7 L139.6,172.4 L138.6,172.9 L137.7,173.3 L136.9,173.5 L136.3,173.6 L135.9,173.7 L135.8,173.7 L135.9,173.7 L136.4,173.8 L137.0,173.9 L137.9,174.1 L138.8,174.5 L139.9,175.0 L141.0,175.7 L142.0,176.5 L142.8,177.4 L143.5,178.4 L143.9,179.5 L144.0,180.7 L143.9,181.9 L143.6,183.0 L142.9,184.0 L142.1,184.9 L141.2,185.7 L140.2,186.4 L139.2,186.9"/><path d="M151.2,117.0 L150.3,117.6 L149.5,118.4 L148.8,119.3 L148.3,120.3 L148.0,121.3 L147.9,122.4 L148.0,123.5 L148.4,124.6 L149.0,125.5 L149.8,126.4 L150.6,127.2 L151.6,127.8 L152.5,128.4 L153.4,128.8 L154.1,129.0 L154.7,129.2 L155.1,129.3 L155.3,129.4 L155.2,129.5 L154.9,129.6 L154.3,129.8 L153.6,130.1 L152.8,130.5 L151.9,131.0 L151.1,131.6 L150.3,132.4 L149.6,133.3 L149.0,134.3 L148.7,135.3 L148.6,136.4 L148.8,137.5 L149.2,138.6 L149.8,139.5 L150.5,140.4 L151.4,141.2 L152.3,141.8 L153.3,142.4 L154.1,142.8 L154.9,143.0 L155.5,143.2 L155.9,143.3 L156.0,143.4 L155.9,143.5 L155.6,143.6 L155.1,143.8 L154.4,144.1 L153.6,144.5 L152.7,145.0 L151.8,145.6 L151.0,146.4 L150.3,147.3 L149.8,148.3 L149.5,149.3 L149.4,150.4 L149.5,151.5 L149.9,152.6 L150.5,153.5 L151.3,154.4 L152.1,155.2 L153.1,155.8 L154.0,156.4 L154.9,156.8 L155.6,157.0 L156.2,157.2 L156.6,157.3 L156.8,157.4 L156.7,157.5 L156.4,157.6 L155.8,157.8 L155.1,158.1 L154.3,158.5 L153.4,159.0 L152.6,159.6 L151.8,160.4 L151.1,161.3 L150.5,162.3 L150.2,163.3 L150.1,164.4 L150.3,165.5 L150.7,166.6 L151.3,167.5 L152.0,168.4 L152.9,169.2 L153.8,169.8 L154.8,170.4 L155.6,170.8 L156.4,171.0 L157.0,171.2 L157.4,171.3 L157.5,171.4 L157.4,171.5 L157.1,171.6 L156.6,171.8 L155.9,172.1 L155.1,172.5 L154.2,173.0"/></g>
+  <!-- legs + shoes -->
+  <path d="M82,168 L98,168 L97,212 L85,212 Z" fill="url(#jJeans)"/>
+  <path d="M102,168 L118,168 L115,212 L103,212 Z" fill="url(#jJeans)"/>
+  <path d="M80,210 Q80,219 92,219 Q99,219 98,212 Z" fill="#f4f1fb" stroke="#c9c2dc" stroke-width="1"/>
+  <path d="M120,210 Q120,219 108,219 Q101,219 102,212 Z" fill="#f4f1fb" stroke="#c9c2dc" stroke-width="1"/>
+  <!-- arms -->
+  <path d="M74,126 Q64,146 68,168" stroke="url(#jTop)" stroke-width="11" fill="none" stroke-linecap="round"/>
+  <path d="M126,126 Q136,146 132,168" stroke="url(#jTop)" stroke-width="11" fill="none" stroke-linecap="round"/>
+  <circle cx="68" cy="171" r="5.5" fill="#f3c2a6"/><circle cx="132" cy="171" r="5.5" fill="#f3c2a6"/>
+  <!-- torso -->
+  <path d="M76,122 Q100,114 124,122 Q130,146 124,172 L76,172 Q70,146 76,122 Z" fill="url(#jTop)"/>
+  <path d="M78,170 L122,170" stroke="#24578f" stroke-width="3"/>
+  <!-- neck -->
+  <path d="M93,110 L107,110 L108,121 Q100,127 92,121 Z" fill="#eab296"/>
+  <path d="M90,120 Q100,130 110,120 Q105,119 100,123 Q95,119 90,120 Z" fill="#f6c8ad"/>
+  <!-- ears + studs -->
+  <ellipse cx="66" cy="88" rx="5.5" ry="8" fill="#f1b99c"/><ellipse cx="134" cy="88" rx="5.5" ry="8" fill="#f1b99c"/>
+  <circle cx="66" cy="95" r="1.6" fill="#f4f7fb" stroke="#97a3b2" stroke-width=".6"/><circle cx="134" cy="95" r="1.6" fill="#f4f7fb" stroke="#97a3b2" stroke-width=".6"/>
+  <!-- face -->
+  <path d="M67,82 C67,54 84,44 100,44 C116,44 133,54 133,82 C133,104 118,116 100,116 C82,116 67,104 67,82 Z" fill="url(#jSkin)"/>
+  <ellipse cx="78" cy="99" rx="7" ry="4.2" fill="#ff9790" opacity=".25"/><ellipse cx="122" cy="99" rx="7" ry="4.2" fill="#ff9790" opacity=".25"/>
+  <!-- brows -->
+  <path d="M73,72 Q84,63 97,68 Q96,71 94,71 Q84,69 75,75 Z" fill="#231816"/>
+  <path d="M127,72 Q116,63 103,68 Q104,71 106,71 Q116,69 125,75 Z" fill="#231816"/>
+  <!-- eyes -->
+  <path d="M73,87 Q85,74 97,85 Q86,98 73,87 Z" fill="#fff"/><path d="M103,85 Q115,74 127,87 Q114,98 103,85 Z" fill="#fff"/>
+  <g clip-path="url(#jEL)"><circle cx="85.5" cy="86" r="8.4" fill="url(#jIris)"/><circle cx="85.5" cy="86" r="4" fill="#08131c"/><circle cx="88.3" cy="83.2" r="2.5" fill="#fff"/><circle cx="83.2" cy="89" r="1" fill="#fff" opacity=".85"/></g>
+  <g clip-path="url(#jER)"><circle cx="114.5" cy="86" r="8.4" fill="url(#jIris)"/><circle cx="114.5" cy="86" r="4" fill="#08131c"/><circle cx="117.3" cy="83.2" r="2.5" fill="#fff"/><circle cx="112.2" cy="89" r="1" fill="#fff" opacity=".85"/></g>
+  <path d="M72,87.5 Q84,73 97,84" stroke="#100b0a" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+  <path d="M103,84 Q116,73 128,87.5" stroke="#100b0a" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+  <path d="M73.5,84.5 l-3,-3.5 M76.5,81 l-1.5,-4 M126.5,84.5 l3,-3.5 M123.5,81 l1.5,-4" stroke="#100b0a" stroke-width="1.5" stroke-linecap="round"/>
+  <!-- nose -->
+  <path d="M100.5,90 Q102,98 103,100 Q100,103 96.5,101" stroke="#d89276" stroke-width="1.4" fill="none" stroke-linecap="round" opacity=".8"/>
+  <ellipse cx="100" cy="99" rx="3.6" ry="2.4" fill="#ffdccb" opacity=".6"/>
+  <!-- lips -->
+  <g style="display:var(--ms,block)">
+    <path d="M91,106.5 Q95.5,103.5 100,105 Q104.5,103.5 109,106.5 Q100,108 91,106.5 Z" fill="url(#jLip)"/>
+    <path d="M91,106.5 Q100,108 109,106.5 Q105,112 100,112 Q95,112 91,106.5 Z" fill="#e7887c"/>
+    <path d="M89.5,105.6 q-1.5,-.8 -2.3,-2.2 M110.5,105.6 q1.5,-.8 2.3,-2.2" stroke="#d08a74" stroke-width="1" stroke-linecap="round"/>
+    <ellipse cx="101.5" cy="109.5" rx="3" ry=".9" fill="#fff" opacity=".45"/>
+  </g>
+  <g style="display:var(--mf,none)"><path d="M92,108 Q100,106 108,108 Q100,111 92,108 Z" fill="url(#jLip)"/></g>
+  <g style="display:var(--mo,none)"><path d="M92,111 Q100,104 108,111 Q100,108.5 92,111 Z" fill="url(#jLip)"/></g>
+  <!-- front hair: voluminous top with side part, curls framing face -->
+  <g fill="url(#jHair)"><circle cx="69.0" cy="55.4" r="14"/><circle cx="76.3" cy="44.5" r="14"/><circle cx="87.6" cy="37.3" r="14"/><circle cx="101.2" cy="35.0" r="14"/><circle cx="114.5" cy="38.1" r="14"/><circle cx="125.3" cy="46.1" r="14"/><circle cx="131.7" cy="57.5" r="14"/><path d="M62,92 C58,56 76,34 100,34 C124,34 142,52 138,92 C136,72 130,62 120,56 C112,62 98,61 86,57 C76,63 67,74 62,92 Z"/></g>
+  <path d="M86,57 C96,45 112,42 120,56" stroke="#5e4b55" stroke-width="1.8" fill="none" stroke-linecap="round" opacity=".85"/>
+  <path d="M66,58 q4,-9 12,-8 M78,42 q6,-7 14,-5 M108,37 q8,-2 13,4 M126,46 q7,2 9,10" stroke="#6c5862" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".75"/>
+  
+  <g fill="none" stroke="#1a1316" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"><path d="M62.0,98.0 L63.1,98.6 L64.2,99.4 L65.1,100.3 L65.8,101.4 L66.2,102.5 L66.3,103.7 L66.1,104.9 L65.6,106.0 L64.9,107.1 L63.9,108.0 L62.8,108.8 L61.6,109.5 L60.4,109.9 L59.2,110.2 L58.3,110.4 L57.5,110.4 L57.0,110.3 L56.9,110.2 L57.0,110.1 L57.4,110.1 L58.1,110.1 L59.0,110.2 L60.0,110.5 L61.1,111.0 L62.3,111.6 L63.3,112.4 L64.2,113.3 L64.9,114.4 L65.3,115.5 L65.4,116.7 L65.2,117.9 L64.8,119.0 L64.0,120.1 L63.0,121.0 L61.9,121.8 L60.7,122.5 L59.5,122.9 L58.4,123.2 L57.4,123.4 L56.7,123.4 L56.2,123.3 L56.0,123.2 L56.1,123.1 L56.5,123.1 L57.2,123.1 L58.1,123.2 L59.2,123.5 L60.3,124.0 L61.4,124.6 L62.5,125.4 L63.4,126.3 L64.0,127.4 L64.5,128.5 L64.6,129.7 L64.4,130.9 L63.9,132.0 L63.1,133.1 L62.2,134.0 L61.1,134.8 L59.9,135.4 L58.7,135.9 L57.5,136.2 L56.6,136.4 L55.8,136.4 L55.3,136.3 L55.1,136.2 L55.3,136.1 L55.7,136.1 L56.4,136.1 L57.2,136.2 L58.3,136.5 L59.4,137.0 L60.6,137.6 L61.6,138.4 L62.5,139.3 L63.2,140.4 L63.6,141.5 L63.7,142.7 L63.5,143.9 L63.0,145.0 L62.3,146.1 L61.3,147.0 L60.2,147.8 L59.0,148.4"/><path d="M138.0,98.0 L136.9,98.6 L135.8,99.4 L134.9,100.3 L134.2,101.4 L133.8,102.5 L133.7,103.7 L133.9,104.9 L134.4,106.0 L135.1,107.1 L136.1,108.0 L137.2,108.8 L138.4,109.5 L139.6,109.9 L140.8,110.2 L141.7,110.4 L142.5,110.4 L143.0,110.3 L143.1,110.2 L143.0,110.1 L142.6,110.1 L141.9,110.1 L141.0,110.2 L140.0,110.5 L138.9,111.0 L137.7,111.6 L136.7,112.4 L135.8,113.3 L135.1,114.4 L134.7,115.5 L134.6,116.7 L134.8,117.9 L135.2,119.0 L136.0,120.1 L137.0,121.0 L138.1,121.8 L139.3,122.5 L140.5,122.9 L141.6,123.2 L142.6,123.4 L143.3,123.4 L143.8,123.3 L144.0,123.2 L143.9,123.1 L143.5,123.1 L142.8,123.1 L141.9,123.2 L140.8,123.5 L139.7,124.0 L138.6,124.6 L137.5,125.4 L136.6,126.3 L136.0,127.4 L135.5,128.5 L135.4,129.7 L135.6,130.9 L136.1,132.0 L136.9,133.1 L137.8,134.0 L138.9,134.8 L140.1,135.4 L141.3,135.9 L142.5,136.2 L143.4,136.4 L144.2,136.4 L144.7,136.3 L144.9,136.2 L144.7,136.1 L144.3,136.1 L143.6,136.1 L142.8,136.2 L141.7,136.5 L140.6,137.0 L139.4,137.6 L138.4,138.4 L137.5,139.3 L136.8,140.4 L136.4,141.5 L136.3,142.7 L136.5,143.9 L137.0,145.0 L137.7,146.1 L138.7,147.0 L139.8,147.8 L141.0,148.4"/></g>
+  <g fill="none" stroke="#6a5660" stroke-width="1.2" stroke-linecap="round" opacity=".7"><path d="M63.0,99.0 L63.7,99.6 L64.4,100.3 L65.0,101.1 L65.4,102.0 L65.7,102.9 L65.8,103.9 L65.6,104.9 L65.3,105.8 L64.8,106.7 L64.1,107.5 L63.3,108.2 L62.5,108.8 L61.7,109.3 L60.9,109.7 L60.3,109.9 L59.7,110.1 L59.4,110.3 L59.3,110.4 L59.3,110.5 L59.6,110.7 L60.0,110.9 L60.6,111.1 L61.3,111.5 L62.0,112.0 L62.7,112.6 L63.4,113.3 L64.0,114.1 L64.4,115.0 L64.7,115.9 L64.8,116.9 L64.6,117.9 L64.3,118.8 L63.8,119.7 L63.1,120.5 L62.3,121.2 L61.5,121.8 L60.7,122.3 L59.9,122.7 L59.3,122.9 L58.8,123.1 L58.4,123.3 L58.3,123.4 L58.3,123.5 L58.6,123.7 L59.0,123.9 L59.6,124.1 L60.3,124.5 L61.0,125.0 L61.8,125.6 L62.4,126.3 L63.0,127.1 L63.5,128.0 L63.7,128.9 L63.8,129.9 L63.6,130.9 L63.3,131.8 L62.8,132.7 L62.1,133.5 L61.4,134.2 L60.5,134.8 L59.7,135.3 L59.0,135.7 L58.3,135.9 L57.8,136.1 L57.4,136.3 L57.3,136.4 L57.3,136.5 L57.6,136.7 L58.0,136.9 L58.6,137.1 L59.3,137.5 L60.0,138.0 L60.8,138.6"/><path d="M137.0,99.0 L136.3,99.6 L135.6,100.3 L135.0,101.1 L134.6,102.0 L134.3,102.9 L134.2,103.9 L134.4,104.9 L134.7,105.8 L135.2,106.7 L135.9,107.5 L136.7,108.2 L137.5,108.8 L138.3,109.3 L139.1,109.7 L139.7,109.9 L140.3,110.1 L140.6,110.3 L140.7,110.4 L140.7,110.5 L140.4,110.7 L140.0,110.9 L139.4,111.1 L138.7,111.5 L138.0,112.0 L137.3,112.6 L136.6,113.3 L136.0,114.1 L135.6,115.0 L135.3,115.9 L135.2,116.9 L135.4,117.9 L135.7,118.8 L136.2,119.7 L136.9,120.5 L137.7,121.2 L138.5,121.8 L139.3,122.3 L140.1,122.7 L140.7,122.9 L141.2,123.1 L141.6,123.3 L141.7,123.4 L141.7,123.5 L141.4,123.7 L141.0,123.9 L140.4,124.1 L139.7,124.5 L139.0,125.0 L138.2,125.6 L137.6,126.3 L137.0,127.1 L136.5,128.0 L136.3,128.9 L136.2,129.9 L136.4,130.9 L136.7,131.8 L137.2,132.7 L137.9,133.5 L138.6,134.2 L139.5,134.8 L140.3,135.3 L141.0,135.7 L141.7,135.9 L142.2,136.1 L142.6,136.3 L142.7,136.4 L142.7,136.5 L142.4,136.7 L142.0,136.9 L141.4,137.1 L140.7,137.5 L140.0,138.0 L139.2,138.6"/></g>
+  <g style="display:var(--steam,none)">
+    <path d="M134,58 l7,-6 M137,63 l8,-3" stroke="#ff4d5e" stroke-width="2.6" stroke-linecap="round"/>
+    <circle class="smokepuff" cx="62" cy="20" r="6" fill="#c9bdf0" opacity=".85"/><circle class="smokepuff p2" cx="140" cy="16" r="7" fill="#c9bdf0" opacity=".85"/>
+  </g>
+  <g style="display:var(--cig,none)">
+    <g transform="rotate(8 110 108)"><rect x="108" y="106" width="22" height="4.5" rx="2" fill="#fff"/><rect x="126" y="106" width="4.5" height="4.5" rx="2" fill="#ffb020"/></g>
+    <circle class="smokepuff" cx="134" cy="100" r="4" fill="#cfc6e0" opacity=".85"/><circle class="smokepuff p2" cx="138" cy="92" r="5" fill="#cfc6e0" opacity=".7"/>
+  </g>
+</symbol>
 
-  <!-- SUPERJEFFREY : caped hero, big-hearted build, stubble, purple crest -->
+  <!-- SUPER JEFFREY : caped hero, big-hearted build, stubble, purple crest -->
   <symbol id="superjeffrey" viewBox="0 0 200 230">
     <circle cx="100" cy="112" r="82" fill="url(#sjAura)"/>
     <g class="floaty">
@@ -600,13 +802,13 @@ h1.game-title{font-family:var(--disp);font-size:clamp(24px,4.6vw,42px);line-heig
       <div class="pill" id="beadsPill" title="Bedazzle beads"><small>Beads</small><span class="pv" id="beadsVal">6</span><span>&#128255;</span></div>
       <div class="pill" id="streakPill" title="Correct streak"><small>Streak</small><span class="pv" id="streakVal">0</span><span>&#128293;</span></div>
       <div class="pill" title="Misses left — the real test allows 5"><small>Misses left</small><span id="heartsBox"></span></div>
-      <button class="hud-btn" id="soundBtn" aria-pressed="true">&#128266; SOUND ON</button>
+      <button class="hud-btn" id="soundBtn" aria-pressed="true" aria-label="Sound">&#128266;</button>
       <select class="hud-btn" id="diffSel" aria-label="Difficulty">
         <option value="chill">&#127796; Sunday Drive</option>
         <option value="standard" selected>&#128663; Learner's Pace</option>
         <option value="expert">&#9889; Test-Ready</option>
       </select>
-      <button class="hud-btn" id="garageBtn">&#128218; Study Garage</button>
+      <button class="hud-btn" id="garageBtn">&#128218; Study</button>
       <button class="hud-btn" id="restartBtn">&#8635; Restart</button>
     </div>
     <div id="moodbar">
@@ -617,7 +819,7 @@ h1.game-title{font-family:var(--disp);font-size:clamp(24px,4.6vw,42px);line-heig
       </div>
       <div class="cig-chip" title="Cigarettes — low calm + empty pack = fights">&#128684; <span id="cigVal">4</span></div>
       <button class="mini-btn pink" data-action="smoke" id="smokeBtn">SMOKE BREAK +35</button>
-      <button class="mini-btn green" data-action="bless" title="SuperJeffrey vaporizes two wrong answers">&#9889; 50/50 &middot; 6&#128255;</button>
+      <button class="mini-btn green" data-action="bless" title="Super Jeffrey vaporizes two wrong answers">&#9889; 50/50 &middot; 6&#128255;</button>
     </div>
   </header>
 
@@ -655,21 +857,21 @@ h1.game-title{font-family:var(--disp);font-size:clamp(24px,4.6vw,42px);line-heig
       <div class="card crew-card jen">
         <div class="crew-head">
           <div class="crew-art"><svg id="jenArt" style="--ms:block;--mf:none;--mo:none;--steam:none;--cig:none"><use href="#jennifer"/></svg></div>
-          <div><div class="crew-name">JENNIFER HOM<small>long-haired lead &middot; blue-green eyes</small></div><div class="crew-quip" id="jenState">Calm, curated, and ready to learn.</div></div>
+          <div><div class="crew-name"><span class="nm">JENNIFER HOM</span><small>curly-haired lead &middot; blue eyes</small></div><div class="crew-quip" id="jenState">Calm, curated, and ready to learn.</div></div>
         </div>
         <div class="crew-actions"><button class="mini-btn pink" data-action="smoke">&#128684; SMOKE BREAK</button><button class="mini-btn" data-action="spa">&#128758; SPA DAY +25 &middot; 5&#128255;</button></div>
       </div>
       <div class="card crew-card sj">
         <div class="crew-head">
           <div class="crew-art"><svg><use href="#superjeffrey"/></svg></div>
-          <div><div class="crew-name">SUPERJEFFREY<small>caped tutor &middot; 5&#8217;2&#8221; of pure hero</small></div><div class="crew-quip" id="sjQuip">Feet: swollen. Spirit: radiant.</div></div>
+          <div><div class="crew-name"><span class="nm">SUPER JEFFREY</span><small>caped tutor &middot; 5&#8217;2&#8221; of pure hero</small></div><div class="crew-quip" id="sjQuip">Feet: swollen. Spirit: radiant.</div></div>
         </div>
         <div class="crew-actions"><button class="mini-btn green" data-action="bless">&#9889; DIVINE 50/50 &middot; 6&#128255;</button><button class="mini-btn pink" data-action="pack">&#128684; PACK +3 &middot; 8&#128255;</button></div>
       </div>
       <div class="card crew-card dog">
         <div class="crew-head">
           <div class="crew-art"><svg id="dogArt" style="--g1:none;--g2:none;--g3:none;--g4:none"><use href="#duchess"/></svg></div>
-          <div><div class="crew-name">IZZY<small>rottweiler &middot; 9 yrs young &middot; glam lvl <span id="glamLvl">0</span></small></div><div class="crew-quip" id="dogQuip">A natural beauty. For now.</div></div>
+          <div><div class="crew-name"><span class="nm">IZZY</span><small>rottweiler &middot; 9 yrs young &middot; glam lvl <span id="glamLvl">0</span></small></div><div class="crew-quip" id="dogQuip">A natural beauty. For now.</div></div>
         </div>
         <div class="crew-actions"><button class="mini-btn" data-action="glam" id="glamBtn">&#128142; GLAM UP &middot; 12&#128255;</button></div>
       </div>
@@ -686,16 +888,16 @@ h1.game-title{font-family:var(--disp);font-size:clamp(24px,4.6vw,42px);line-heig
   <div class="ov-card">
     <div class="title-shield">ALBERTA &#10022; LEARNER'S QUEST</div>
     <h1 class="game-title">JENNIFER'S ROAD<br>TO CLASS 7</h1>
-    <p class="subtitle">A bedazzled study game from Jeffrey — pass the real-format knowledge test, keep the peace, keep Izzy fabulous.</p>
+    <p class="subtitle">Pass your Class 7 test. Set healthy goals. Choose calm over conflict. MAKE Izzy FABULOUS.</p>
     <div class="lineup">
-      <div class="lu"><svg width="110" height="122" style="--ms:block"><use href="#jennifer"/></svg><span>JENNIFER</span></div>
-      <div class="lu"><svg width="140" height="118" id="startDog"><use href="#duchess"/></svg><span>IZZY &middot; 9</span></div>
-      <div class="lu"><svg width="112" height="128"><use href="#superjeffrey"/></svg><span>SUPERJEFFREY</span></div>
-      <div class="lu"><svg width="86" height="140" style="opacity:.9"><use href="#talljeffrey"/></svg><span>TRAP JEFFREY</span><span class="sticker">UNINVITED</span></div>
+      <div class="lu"><svg data-jen width="128" height="147"><use href="#jennifer"/></svg><span class="nm">JENNIFER</span></div>
+      <div class="lu"><svg width="140" height="118" id="startDog"><use href="#duchess"/></svg><span class="nm">IZZY</span></div>
+      <div class="lu"><svg width="112" height="128"><use href="#superjeffrey"/></svg><span class="nm">SUPER JEFFREY</span></div>
+      <div class="lu"><svg width="86" height="140" style="opacity:.9"><use href="#talljeffrey"/></svg><span class="nm">TRAP JEFFREY</span><span class="sticker">UNINVITED</span></div>
     </div>
     <div class="howto">
       <div>&#127919; <b>25 of 30 right = Class 7</b> — exactly like the real Alberta test. Six misses ends the run.</div>
-      <div>&#128154; <b>Talking pays — with SuperJeffrey.</b> He is on your side: say what you need, listen back, pause when it heats up, and he does the same. Blame costs kudos.</div>
+      <div>&#128154; <b>Talking pays — with Super Jeffrey.</b> He is on your side: say what you need, listen back, pause when it heats up, and he does the same. Blame costs kudos.</div>
       <div>&#129704; <b>Trap Jeffrey is the old life.</b> Be kind to him, but be clear: you don't want what he's offering. Every “maybe” and every trip down memory lane costs time and energy.</div>
       <div>&#128684; <b>Watch Jen's calm.</b> Smoke breaks restore it — an empty pack means fights.</div>
       <div>&#128255; <b>Beads buy everything:</b> divine 50/50s, spa days, cigarette packs &amp; Izzy's glam (permanent!).</div>
@@ -709,7 +911,7 @@ h1.game-title{font-family:var(--disp);font-size:clamp(24px,4.6vw,42px);line-heig
       <button class="btn" id="startBtn">&#128663; START THE ENGINE</button>
       <button class="btn ghost" id="startGarageBtn">&#128218; STUDY GARAGE FIRST</button>
     </div>
-    <p class="jeff-note">Jen — the real test is 30 questions and you only need 25. You've survived Trap Jeffrey for years; this is easier. Izzy already picked her victory beads. I'm practicing my half of the talking too, so we both get better at this. &#128154; — Jeffrey<br>(SuperJeffrey says hi. His feet are swollen but his faith in you is enormous.)</p>
+    <p class="jeff-note">Jen — the real test is 30 questions and you only need 25. You've survived Trap Jeffrey for years; this is easier. Izzy already picked her victory beads. I'm practicing my half of the talking too, so we both get better at this. &#128154; — Jeffrey<br>(Super Jeffrey says hi. His feet are swollen but his faith in you is enormous.)</p>
     <p class="fineprint">Keys: 1–4 answer &middot; Enter next &middot; M mute. In-game cigarettes are a joke mechanic — Izzy recommends real-life spa days instead. Rules summarized from Alberta's Driver's Guide to Operation, Safety &amp; Licensing; always check the current guide.</p>
   </div>
 </div>
@@ -827,7 +1029,7 @@ const SIGNS={stop:{n:"Stop",m:"Complete stop every time, before the line/crosswa
 const SJ_QUIPS=["Feet: swollen. Spirit: radiant.","His halo is set to 'indoor voice'.","Throbbing feet, boundless wisdom.","He forgives Trap Jeffrey. Daily.","The slippers are orthopedic AND divine.","He blesses your mirrors personally."];
 const DOG_QUIPS=["A natural beauty. For now.","Beaded collar: catching every streetlight.","Tiara secured. Bowing to no one.","Pearl anklets. She struts, you study.","FULL BEDAZZLE. Nine years young and untouchable."];
 const GLAM_NAMES=["Beaded Collar","Sparkle Tiara","Pearl Anklets","FULL BEDAZZLE"];
-const PRAISE=["Izzy wags so hard she spins.","SuperJeffrey's halo flickers with pride.","Correct! Trap Jeffrey pretends he knew that.","Jen's waves bounce approvingly.","The registry doors inch closer.","+Kudos. Izzy approves the sparkle."];
+const PRAISE=["Izzy wags so hard she spins.","Super Jeffrey's halo flickers with pride.","Correct! Trap Jeffrey pretends he knew that.","Jen's waves bounce approvingly.","The registry doors inch closer.","+Kudos. Izzy approves the sparkle."];
 
 /* =============================== SAVE =============================== */
 const SAVE_KEY="jenniferClass7Save_v1";
@@ -907,11 +1109,11 @@ const DIFF={chill:{time:0,decay:1},standard:{time:45,decay:2},expert:{time:30,de
 function diff(){return DIFF[meta.diff]||DIFF.standard;}
 
 /* =============================== RENDER =============================== */
+const _prevHud={};
+function setPv(id,v){const el=$(id);const t=String(v);if(el.textContent!==t){el.textContent=t;if(_prevHud[id]!==undefined&&!RM){el.classList.remove("bump");void el.offsetWidth;el.classList.add("bump");}}_prevHud[id]=t;}
 function renderHUD(){
   const s=session;if(!s)return;
-  $("#kudosVal").textContent=fmt(s.kudos);
-  $("#beadsVal").textContent=s.beads;
-  $("#streakVal").textContent=s.streak;
+  setPv("#kudosVal",fmt(s.kudos));setPv("#beadsVal",s.beads);setPv("#streakVal",s.streak);
   const left=5-s.misses;
   $("#heartsBox").innerHTML=[0,1,2,3,4].map(i=>`<span class="hh${i<left?"":" lost"}">&#9829;</span>`).join("");
   $("#cigVal").textContent=s.cigs;
@@ -984,7 +1186,7 @@ function showQuestion(){
   const d=diff();let decay=Math.max(0,d.decay-(meta.glam>=2?1:0));
   s.calm=clamp(s.calm-decay,0,100);
   s.view=shuffle(s.current.o.map((t,i)=>({t,ok:i===s.current.a})));
-  if(s.blessing){s.blessing=false;const wrongIdx=s.view.map((v,i)=>v.ok?-1:i).filter(i=>i>=0);s.eliminated=shuffle(wrongIdx).slice(0,2);log("⚡","SuperJeffrey vaporizes two wrong answers. His feet throb heroically.");}
+  if(s.blessing){s.blessing=false;const wrongIdx=s.view.map((v,i)=>v.ok?-1:i).filter(i=>i>=0);s.eliminated=shuffle(wrongIdx).slice(0,2);log("⚡","Super Jeffrey vaporizes two wrong answers. His feet throb heroically.");}
   let total=d.time;
   if(s.debuff){total=Math.max(10,total-s.debuff.cut);s.halfNext=s.debuff.half;s.debuff=null;if(total>0)log("🧍","The old orbit still had a pull on you. It cost you clock.");}
   $("#qCat").textContent=CATS[s.current.c];
@@ -1050,22 +1252,22 @@ function tallChoices(){
 const TRAP_AT={8:1,16:1,23:1}, TALK_AT={5:"a",12:"b",20:"c",27:"d"};
 function talkEvent(k){
   const E={
-  a:{banner:"💬 TALK IT OUT 💬",bannerCls:"holy",title:"SuperJeffrey notices you've gone quiet.",text:"He turns his halo down to ‘indoor voice’. “Hey. You okay? I can help, give you space, or just sit here. I'd rather ask than guess.”",choices:[
+  a:{banner:"💬 TALK IT OUT 💬",bannerCls:"holy",title:"Super Jeffrey notices you've gone quiet.",text:"He turns his halo down to ‘indoor voice’. “Hey. You okay? I can help, give you space, or just sit here. I'd rather ask than guess.”",choices:[
     {label:"“I'm stressed. Can I have two quiet minutes, then a quiz partner?”",tag:"+120 · SAY WHAT YOU NEED",kind:"good",fx:{kudos:120,beads:2,calm:12,deEsc:1},out:"He nods. “Two minutes. Then I'm back.” He actually keeps quiet, and actually comes back. Saying the need out loud gave him something to do instead of something to guess. <b>Clear ask, calm result.</b>"},
     {label:"“I'm fine.” (You are not fine.)",tag:"+10 · BOTTLED",kind:"mid",fx:{kudos:10,calm:-4},out:"He doesn't believe you, but he lets it go. The tension just moves into your shoulders. Bottling works until it doesn't."},
     {label:"“STOP hovering, you're making it worse!”",tag:"−150 · BLAME",kind:"bad",fx:{kudos:-150,calm:-10,args:1},out:"His halo dims. He was trying to help, and now you're both defending yourselves. <b>Next time: say what you need, not what he's doing wrong.</b>"}
   ]},
-  b:{banner:"💬 TALK IT OUT 💬",bannerCls:"hazard",title:"SuperJeffrey snaps: “I've explained this THREE times.”",text:"His feet are throbbing, his halo is flickering, and it came out sharper than he meant. Jen's calm wobbles. <em>How you answer sets the next ten minutes.</em>",choices:[
+  b:{banner:"💬 TALK IT OUT 💬",bannerCls:"hazard",title:"Super Jeffrey snaps: “I've explained this THREE times.”",text:"His feet are throbbing, his halo is flickering, and it came out sharper than he meant. Jen's calm wobbles. <em>How you answer sets the next ten minutes.</em>",choices:[
     {label:"“That stung. I'm trying hard. Can you explain it a different way?”",tag:"+130 · I-STATEMENT",kind:"good",fx:{kudos:130,beads:2,calm:10,deEsc:1},out:"He blinks, then his shoulders drop. “You're right. I was tired and it came out at you. I'm sorry. Let me try again, slower.” Both of you just practiced the hard part. <b>Honest, specific, kind.</b>"},
     {label:"“Let's both pause two minutes, then try again together.”",tag:"+80 · PAUSE & RETURN",kind:"good",fx:{kudos:80,calm:8,deEsc:1},out:"Two quiet minutes. He brings water, you bring the question back. A pause isn't a retreat when you both agree to return."},
     {label:"“You ALWAYS do this. You NEVER explain anything right!”",tag:"−160 · ALWAYS/NEVER",kind:"bad",fx:{kudos:-160,calm:-10,args:1},out:"‘Always’ and ‘never’ turn a bad minute into a bad year. Now you're both defending instead of solving. <b>Name the moment, not the whole relationship.</b>"}
   ]},
-  c:{banner:"💬 TALK IT OUT 💬",bannerCls:"holy",title:"SuperJeffrey solves a problem nobody asked him to solve.",text:"You said one sentence about being nervous and he's already drafting a 12-step plan with colour-coded tabs. His heart is in the right place. The timing is not.",choices:[
+  c:{banner:"💬 TALK IT OUT 💬",bannerCls:"holy",title:"Super Jeffrey solves a problem nobody asked him to solve.",text:"You said one sentence about being nervous and he's already drafting a 12-step plan with colour-coded tabs. His heart is in the right place. The timing is not.",choices:[
     {label:"“I love that you care. Can you just listen first? Then we'll plan.”",tag:"+130 · ASK TO BE HEARD",kind:"good",fx:{kudos:130,beads:2,calm:12,deEsc:1},out:"He puts the plan down. “Listening first. What I'm hearing is you're scared about the real test. Did I get that right?” You say yes, and your chest unclenches. <b>Listening back works both ways.</b>"},
     {label:"Let him fix it. Resent it quietly.",tag:"−10 · SIMMERING",kind:"mid",fx:{kudos:-10,calm:-5},out:"The plan is great. You feel unheard anyway. Unspoken needs have a way of leaking out later."},
     {label:"“I didn't ASK for a plan!”",tag:"−140 · SNAP",kind:"bad",fx:{kudos:-140,calm:-8,args:1},out:"He folds the tabs away, hurt. He wasn't trying to run over you, he was trying to love you in his clumsy way. <b>Same point, softer delivery, and he hears it.</b>"}
   ]},
-  d:{banner:"💬 TALK IT OUT 💬",bannerCls:"holy",title:"SuperJeffrey: “No quiz voice. How are you actually doing?”",text:"The registry is close. He props his swollen feet on the footrest and waits, really waits, for an answer.",choices:[
+  d:{banner:"💬 TALK IT OUT 💬",bannerCls:"holy",title:"Super Jeffrey: “No quiz voice. How are you actually doing?”",text:"The registry is close. He props his swollen feet on the footrest and waits, really waits, for an answer.",choices:[
     {label:"“Honestly? Scared. Thank you for not rushing me. How are YOU doing?”",tag:"+140 · TWO-WAY",kind:"good",fx:{kudos:140,beads:3,calm:14,deEsc:1},out:"He takes a breath. “Proud. And a little scared for you too. I get impatient when I'm scared. I'm working on it.” Neither of you had to win that one. <b>Honesty, then a question back.</b>"},
     {label:"“Fine. Let's just keep going.”",tag:"+10 · SKIP",kind:"mid",fx:{kudos:10},out:"You keep going. He keeps wondering. Fine is a wall with a door painted on it."},
     {label:"“If you'd explained it better I wouldn't be nervous.”",tag:"−150 · BLAME",kind:"bad",fx:{kudos:-150,calm:-8,args:1},out:"It lands hard. Pointing the nerves at him gets you nowhere. <b>‘I feel scared’ gets help; ‘you made me scared’ gets defence.</b>"}
@@ -1088,9 +1290,9 @@ function pickEvent(n){
   }
   if(TALK_AT[n]&&!s.scripted["t"+n]){s.scripted["t"+n]=true;return talkEvent(TALK_AT[n]);}
   if(s.calm<=20&&gap>=2){
-    return{type:"craving",banner:"💢 CRAVING MELTDOWN 💢",bannerCls:"fight",art:"#jennifer",title:"The calm meter is toast. Jen snaps at SuperJeffrey.",text:"“Your halo is TOO BRIGHT and your feet are TOO SWOLLEN.” His feet throb sympathetically. Izzy hides a bead. "+(s.cigs>0?"There's still smoke diplomacy available.":"<em>The pack is empty.</em> Words are all you've got, so choose them like they cost kudos. Because they do."),choices:[
+    return{type:"craving",banner:"💢 CRAVING MELTDOWN 💢",bannerCls:"fight",art:"#jennifer",title:"The calm meter is toast. Jen snaps at Super Jeffrey.",text:"“Your halo is TOO BRIGHT and your feet are TOO SWOLLEN.” His feet throb sympathetically. Izzy hides a bead. "+(s.cigs>0?"There's still smoke diplomacy available.":"<em>The pack is empty.</em> Words are all you've got, so choose them like they cost kudos. Because they do."),choices:[
       {label:"Take a smoke break together and reset. (uses 1 🚬)",tag:"+50 · SMOKE",kind:"good",needsCig:true,fx:{kudos:50,calm:35},out:"Two minutes of quiet exhaling and shoulder-dropping. “Sorry about the halo comment.” “It IS bright.” Peace restored, chemistry edition."},
-      {label:"Deep breath. “I'm stressed, not mad at you. Can we pause and restart?”",tag:"+110 · CLEAR & KIND",kind:"good",fx:{kudos:110,calm:22,deEsc:1},out:"SuperJeffrey's green eyes go soft. “What I heard is you're overloaded, not angry at me. Right? Restart.” Izzy brings everyone a bead. <b>Said out loud, it takes ten seconds.</b>"},
+      {label:"Deep breath. “I'm stressed, not mad at you. Can we pause and restart?”",tag:"+110 · CLEAR & KIND",kind:"good",fx:{kudos:110,calm:22,deEsc:1},out:"Super Jeffrey's green eyes go soft. “What I heard is you're overloaded, not angry at me. Right? Restart.” Izzy brings everyone a bead. <b>Said out loud, it takes ten seconds.</b>"},
       {label:"“AND ANOTHER THING—” (double down)",tag:"−150 · SPIRAL",kind:"bad",fx:{kudos:-150,calm:-8,args:1,debuff:1},out:"The argument spirals into 2019 grievances. Trap Jeffrey appears from nowhere holding popcorn. Next question: rushed and half kudos."}
     ]};
   }
@@ -1107,7 +1309,7 @@ function pickEvent(n){
   }
   if(s.lastWrong&&gap>=3&&Math.random()<0.28){
     s.lastWrong=false;
-    return{type:"bless",banner:"⚡ DIVINE INTERVENTION ⚡",bannerCls:"holy",art:"#superjeffrey",title:"SuperJeffrey descends, halo dimmed to indoor voice.",text:"“For you, Jen: divine clarity on the next question.” His swollen feet pulse like hazard lights, but he hovers anyway. <em>Short king. Tall spirit.</em>",choices:[
+    return{type:"bless",banner:"⚡ DIVINE INTERVENTION ⚡",bannerCls:"holy",art:"#superjeffrey",title:"Super Jeffrey descends, halo dimmed to indoor voice.",text:"“For you, Jen: divine clarity on the next question.” His swollen feet pulse like hazard lights, but he hovers anyway. <em>Short king. Tall spirit.</em>",choices:[
       {label:"“Thank you — sit, put your feet up. I'll get you a footrest.”",tag:"+120 · GRATITUDE",kind:"good",fx:{kudos:120,calm:8,bless:1,deEsc:1},out:"He is SO touched that his halo does a little spin. Free 50/50 armed for the next question, and his feet get 90 seconds of elevation. Everybody wins."},
       {label:"Take the blessing. Say nothing about the feet.",tag:"+20 · FREE 50/50",kind:"mid",fx:{kudos:20,bless:1},out:"The 50/50 lands. He hovers off, feet throbbing, dignity slightly dented. A thank-you would've cost nothing, just saying."},
       {label:"“Hints are cheating. I don't need your SHORT KING magic.”",tag:"−100 · DISMISSIVE",kind:"bad",fx:{kudos:-100,calm:-5,args:1},out:"He offered help and got a put-down back. The blessing evaporates. His feet swell <em>spitefully</em>. Izzy judges you."}
@@ -1173,7 +1375,7 @@ function buy(kind){
   const s=session;if(!s||(phase!=="question"&&phase!=="feedback"))return;
   if(kind==="bless"){
     if(s.blessing||(phase==="question"&&s.eliminated.length>0)){toast("A blessing is already active.");return;}
-    if(s.beads<6){toast("Need 6📿 — SuperJeffrey's magic isn't free (his feet pay enough).");return;}
+    if(s.beads<6){toast("Need 6📿 — Super Jeffrey's magic isn't free (his feet pay enough).");return;}
     s.beads-=6;SFX.holy();
     if(phase==="question"&&!s.answered){const wrongIdx=s.view.map((v,i)=>v.ok?-1:i).filter(i=>i>=0&&!s.eliminated.includes(i));s.eliminated.push(...shuffle(wrongIdx).slice(0,2));document.querySelectorAll("#answers .ans").forEach((b,bi)=>{if(s.eliminated.includes(bi)){b.classList.add("eliminated");b.disabled=true;}});$("#blessChip").hidden=false;const p=FX.centerOf($("#answers"));FX.sparkle(p.x,p.y,16);}
     else s.blessing=true;
@@ -1201,7 +1403,7 @@ function buy(kind){
 
 /* =============================== RESULTS =============================== */
 function patienceGrade(s){
-  if(s.args===0&&s.deEsc>=3)return["S","You said what you needed, listened back, and paused when it got hot. SuperJeffrey is taking notes."];
+  if(s.args===0&&s.deEsc>=3)return["S","You said what you needed, listened back, and paused when it got hot. Super Jeffrey is taking notes."];
   if(s.args===0)return["A","Calm, clear, and kind. Keep saying what you need."];
   if(s.deEsc>s.args)return["B","More talking than blowing up. Real progress, for both of you."];
   return["C","Next run: name the moment (not ‘always/never’), say what you need, listen back, and pause before it boils."];
@@ -1222,10 +1424,10 @@ function endRun(win){
     <div class="cert">
       <div class="prov">PROVINCE OF ALBERTA &#10022; DEPARTMENT OF GLAM</div>
       <h2 class="${win?"":"fail"}">${win?"🏁 CLASS 7 EARNED!":"🚧 NOT YET — RUN IT BACK"}</h2>
-      <div class="who">JENNIFER HOM</div>
+      <div class="who"><span class="nm">JENNIFER HOM</span></div>
       <p>${win?`scored <b>${s.correct}/${answered}</b> on the real-format knowledge test — with ${grade}-grade communication and a bedazzled co-pilot.`:`finished ${s.correct}/${answered} before six misses stalled the engine. The real test allows five misses — Study Garage, then revenge lap.`}</p>
       <div class="cert-art"><svg style="--ms:block"><use href="#jennifer"/></svg><svg ${dogVars}><use href="#duchess"/></svg>${win?'<svg><use href="#superjeffrey"/></svg>':''}</div>
-      <div class="sig">${win?"Signed, SuperJeffrey ⚡ (feet still swollen, heart full)":"Witnessed, Izzy 🐾 (glam intact, faith unshaken)"}</div>
+      <div class="sig">${win?"Signed, Super Jeffrey ⚡ (feet still swollen, heart full)":"Witnessed, Izzy 🐾 (glam intact, faith unshaken)"}</div>
       <p style="margin-top:6px;font-size:11px;color:var(--faint)">${date}</p>
     </div>
     <div class="res-stats">
@@ -1237,7 +1439,7 @@ function endRun(win){
       <div class="rs grade"><b>${grade}</b><span>Communication grade</span></div>
     </div>
     <p class="ev-text" style="margin-bottom:16px">${gmsg} ${s.smoked>2?"Izzy notes the smoke breaks and gently re-recommends spa days.":""} Healthy talks: <b>${s.deEsc}</b> · Blow-ups: <b>${s.args}</b> · Trap escapes: <b>${s.esc}</b>.</p>
-    <div class="review" style="max-height:none"><h3>💬 TAKE-HOME (JEN &amp; SUPERJEFFREY, BOTH WAYS)</h3><div class="rq">Say what you need, one thing at a time. · Listen back (“what I heard is…”) before fixing. · Pause, then actually come back. · Skip “always” and “never.” · Ask how the other person is, too. · Trap Jeffrey: kind words, clear answer. You can wish him well and still not want that life back.</div></div><div class="mastery"><h3>📊 THIS RUN BY CATEGORY</h3>${mastery||'<div class="mrow"><span>No data</span></div>'}</div>
+    <div class="review" style="max-height:none"><h3>💬 TAKE-HOME (JEN &amp; SUPER JEFFREY, BOTH WAYS)</h3><div class="rq">Say what you need, one thing at a time. · Listen back (“what I heard is…”) before fixing. · Pause, then actually come back. · Skip “always” and “never.” · Ask how the other person is, too. · Trap Jeffrey: kind words, clear answer. You can wish him well and still not want that life back.</div></div><div class="mastery"><h3>📊 THIS RUN BY CATEGORY</h3>${mastery||'<div class="mrow"><span>No data</span></div>'}</div>
     ${missed}
     <div class="res-btns">
       <button class="btn" data-action="again">🚗 RUN IT BACK</button>
@@ -1309,7 +1511,7 @@ $("#tabS").addEventListener("click",()=>{garage.tab="s";renderGarage();});
 $("#garageSearch").addEventListener("input",e=>{garage.search=e.target.value;renderGarage();});
 $("#diffSel").addEventListener("change",e=>{meta.diff=e.target.value;persist();document.querySelectorAll('input[name="sdiff"]').forEach(r=>r.checked=r.value===meta.diff);if(session&&(phase==="question"||phase==="feedback"))log("⚙",`Difficulty set to <b>${e.target.selectedOptions[0].textContent.trim()}</b> — applies from the next question.`);});
 $("#soundBtn").addEventListener("click",()=>{meta.muted=!meta.muted;persist();SFX.unlock();SFX.setMuted(meta.muted);updateSoundBtn();if(!meta.muted)SFX.click();});
-function updateSoundBtn(){const b=$("#soundBtn");b.innerHTML=meta.muted?"&#128263; MUTED":"&#128266; SOUND ON";b.classList.toggle("sound-off",meta.muted);b.setAttribute("aria-pressed",String(!meta.muted));}
+function updateSoundBtn(){const b=$("#soundBtn");b.innerHTML=meta.muted?"&#128263;":"&#128266;";b.title=meta.muted?"Sound off (M)":"Sound on (M)";b.classList.toggle("sound-off",meta.muted);b.setAttribute("aria-pressed",String(!meta.muted));}
 $("#restartBtn").addEventListener("click",()=>{if(phase==="start"){startRun();return;}if(phase==="results"){startRun();return;}openOv($("#confirmOv"));});
 $("#confirmKeep").addEventListener("click",()=>closeOv($("#confirmOv")));
 $("#confirmRestart").addEventListener("click",()=>{closeOv($("#confirmOv"));startRun();});
